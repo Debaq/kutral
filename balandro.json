@@ -813,7 +813,7 @@
    ],
    "nombre": "Cuevana3Pro",
    "nota": "Películas por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "bfe766080bff518f"
+   "sha": "7c7f18c6d7463d9b"
   },
   "cuevanamx": {
    "activo": true,
@@ -1170,7 +1170,7 @@
    ],
    "nombre": "DonTorrents",
    "nota": "Canal con enlaces Torrent exclusivamente. Películas por géneros y años. También Series y Documentales. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "e44a2127ed2b7cdf"
+   "sha": "a93d48bc47754d5f"
   },
   "doramaexpress": {
    "activo": true,
@@ -1422,7 +1422,7 @@
    ],
    "nombre": "EntrePeliculasySeries",
    "nota": "Películas por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "659d398a82e930eb"
+   "sha": "e967e5bab5e4089e"
   },
   "estrenosanime": {
    "activo": true,
@@ -1878,7 +1878,7 @@
    "muertos": [],
    "nombre": "MegaDedeOficial",
    "nota": "Películas por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "921e8ee36922374b"
+   "sha": "d7b3e5e358201b70"
   },
   "mejortorrentapp": {
    "activo": true,
@@ -2291,7 +2291,7 @@
    "muertos": [],
    "nombre": "PelisGratisHd",
    "nota": "Películas por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "f9cd019860e86b69"
+   "sha": "d8c48f0b79297685"
   },
   "pelismaraton": {
    "activo": false,
@@ -2466,7 +2466,7 @@
    ],
    "nombre": "PelisPlusHdNz",
    "nota": "Películas por géneros y años. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "0be1bfd419be236b"
+   "sha": "1e13e291c283df19"
   },
   "pelisretro": {
    "activo": false,
@@ -2619,7 +2619,7 @@
    "muertos": [],
    "nombre": "RePelis28",
    "nota": "Películas por géneros. Series por Géneros.",
-   "sha": "8922b19fd906086c"
+   "sha": "c92561311f913a8f"
   },
   "repelishd": {
    "activo": true,
@@ -2627,7 +2627,7 @@
     "movie",
     "tvshow"
    ],
-   "host": "https://repelishd.surf/",
+   "host": "https://repelishd.hair/",
    "idiomas": [
     "cast",
     "lat",
@@ -2642,11 +2642,12 @@
     "https://repelishd.bid/",
     "https://repelishd.courses/",
     "https://repelishd.pics/",
-    "https://repelishd.blog/"
+    "https://repelishd.blog/",
+    "https://repelishd.surf/"
    ],
    "nombre": "RePelisHd",
    "nota": "Películas por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "92a67f32b9e4feb1"
+   "sha": "fa249752cb127a1e"
   },
   "retrocinema": {
    "activo": true,
@@ -2794,7 +2795,7 @@
    ],
    "nombre": "SeriesKao",
    "nota": "Películas por géneros, año. Series por Géneros.",
-   "sha": "2d78ecff00d907fd"
+   "sha": "98d893daab31a6d2"
   },
   "serieslan": {
    "activo": false,
@@ -3387,7 +3388,7 @@
    "sha": "840a0f9a40da7658"
   }
  },
- "generado": "2026-11-28T16:13:48+00:00",
- "origen": "repobal/base v4.0.34 + repobal/fix (111 archivos)",
+ "generado": "2026-12-02T04:34:49+00:00",
+ "origen": "repobal/base v4.0.34 + repobal/fix (116 archivos)",
  "version": "4.0.34"
 }
