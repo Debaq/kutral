@@ -120,7 +120,7 @@
    "sha": "2d9b20bd2ff90e20"
   },
   "animejara": {
-   "activo": true,
+   "activo": false,
    "categorias": [
     "tvshow"
    ],
@@ -133,7 +133,7 @@
    ],
    "muertos": [],
    "nombre": "AnimeJara",
-   "nota": "Web dedicada exclusivamente al anime.",
+   "nota": "Web CERRADA. Web dedicada exclusivamente al anime.",
    "sha": "c40be380f2aa25da"
   },
   "animejl": {
@@ -1438,7 +1438,7 @@
    "muertos": [],
    "nombre": "EstrenosAnime",
    "nota": "Web dedicada exclusivamente al anime",
-   "sha": "83d979bc857e738b"
+   "sha": "a00ca491af3ead79"
   },
   "estrenoscinesaa": {
    "activo": true,
@@ -1830,7 +1830,7 @@
    "muertos": [],
    "nombre": "LatAnime",
    "nota": "Web dedicada exclusivamente al anime. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "7da398a36728442d"
+   "sha": "66205edc4981f9f5"
   },
   "legalmentegratis": {
    "activo": true,
@@ -3388,7 +3388,7 @@
    "sha": "840a0f9a40da7658"
   }
  },
- "generado": "2026-12-02T04:34:49+00:00",
- "origen": "repobal/base v4.0.34 + repobal/fix (116 archivos)",
+ "generado": "2026-12-05T16:25:37+00:00",
+ "origen": "repobal/base v4.0.34 + repobal/fix (117 archivos)",
  "version": "4.0.34"
 }
