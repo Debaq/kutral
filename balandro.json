@@ -119,23 +119,6 @@
    "nota": "Web dedicada exclusivamente al anime.",
    "sha": "2d9b20bd2ff90e20"
   },
-  "animejara": {
-   "activo": false,
-   "categorias": [
-    "tvshow"
-   ],
-   "host": "https://animejara.com/",
-   "idiomas": [
-    "cast",
-    "lat",
-    "vose",
-    "vo"
-   ],
-   "muertos": [],
-   "nombre": "AnimeJara",
-   "nota": "Web CERRADA. Web dedicada exclusivamente al anime.",
-   "sha": "c40be380f2aa25da"
-  },
   "animejl": {
    "activo": true,
    "categorias": [
@@ -152,27 +135,6 @@
    "nombre": "AnimeJl",
    "nota": "Web dedicada exclusivamente al anime. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
    "sha": "3beff8c3e57009e5"
-  },
-  "animeonline": {
-   "activo": true,
-   "categorias": [
-    "tvshow"
-   ],
-   "host": "https://ww4.animeonline.ninja/",
-   "idiomas": [
-    "cast",
-    "lat",
-    "vose",
-    "vo"
-   ],
-   "muertos": [
-    "https://animeonline1.ninja/",
-    "https://www1.animeonline.ninja/",
-    "https://ww2.animeonline.ninja/"
-   ],
-   "nombre": "AnimeOnline",
-   "nota": "Web dedicada exclusivamente al anime. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "ac2ca815f2989c46"
   },
   "animeyt": {
    "activo": true,
@@ -211,7 +173,7 @@
    "muertos": [],
    "nombre": "AreaDocumental",
    "nota": "Documentales en versión original con subtítulos en castellano. Por categorías, series completas.",
-   "sha": "8b0dfc07aba048e1"
+   "sha": "1bd0a49940be0e05"
   },
   "areshd": {
    "activo": true,
@@ -228,7 +190,7 @@
    "muertos": [],
    "nombre": "AresHd",
    "nota": "Películas por géneros. También Series",
-   "sha": "44a05a4adf1a6c0f"
+   "sha": "35aaf8ecfdaa9995"
   },
   "bloghorror": {
    "activo": true,
@@ -559,20 +521,6 @@
    "nota": "Películas clásicas.",
    "sha": "f91858b3c08e09a0"
   },
-  "cinehindi": {
-   "activo": false,
-   "categorias": [
-    "movie"
-   ],
-   "host": "https://cinehindi.com/",
-   "idiomas": [
-    "vose"
-   ],
-   "muertos": [],
-   "nombre": "CineHindi",
-   "nota": "Web ANULADA. Películas por géneros.",
-   "sha": "ba1470ad183030d6"
-  },
   "cinelibreonline": {
    "activo": true,
    "categorias": [
@@ -650,7 +598,7 @@
    "muertos": [],
    "nombre": "CineMundo",
    "nota": "Películas clásicas y cine independiente.",
-   "sha": "5422188eb0850781"
+   "sha": "78d9c520465a5f36"
   },
   "cineplay": {
    "activo": true,
@@ -667,7 +615,7 @@
    "muertos": [],
    "nombre": "CinePlay",
    "nota": "Películas por géneros y Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "8135ae9d81377eb9"
+   "sha": "4cb8610d7cabd946"
   },
   "cineplus": {
    "activo": true,
@@ -684,7 +632,7 @@
    "muertos": [],
    "nombre": "CinePlus",
    "nota": "Películas por géneros.",
-   "sha": "0edef2fde492dfa7"
+   "sha": "d2443f89eb0a186b"
   },
   "cineteca": {
    "activo": true,
@@ -700,7 +648,7 @@
    "muertos": [],
    "nombre": "CineTeca",
    "nota": "Películas por géneros.",
-   "sha": "0d849a741207baaf"
+   "sha": "58bd77cd348c8f6f"
   },
   "cliver": {
    "activo": false,
@@ -915,7 +863,7 @@
    "muertos": [],
    "nombre": "DocumentalesOn",
    "nota": "Documentales en castellano.",
-   "sha": "cdff18b5ee28ecdb"
+   "sha": "dfa65dc35eb50f71"
   },
   "documentalesonline": {
    "activo": true,
@@ -929,7 +877,7 @@
    "muertos": [],
    "nombre": "DocumentalesOnline",
    "nota": "Documentales en castellano.",
-   "sha": "1a0191bb3b900967"
+   "sha": "32f8324bb30f5db1"
   },
   "documentaryheaven": {
    "activo": true,
@@ -1204,7 +1152,7 @@
    "muertos": [],
    "nombre": "DoramasFlix",
    "nota": "Web dedicada exclusivamente al dorama",
-   "sha": "264aff1d2b5b6ed6"
+   "sha": "3307c0bd4b0ac736"
   },
   "doramasflixin": {
    "activo": true,
@@ -1221,7 +1169,7 @@
    "muertos": [],
    "nombre": "DoramasFlixIn",
    "nota": "Web dedicada exclusivamente al dorama",
-   "sha": "107dcf6ed503002d"
+   "sha": "f344edaf48a78c72"
   },
   "doramasflixio": {
    "activo": true,
@@ -1238,7 +1186,7 @@
    "muertos": [],
    "nombre": "DoramasFlixIo",
    "nota": "Web dedicada exclusivamente al dorama",
-   "sha": "ac7df4af4d2c7609"
+   "sha": "3627098571877beb"
   },
   "doramasmp4cyou": {
    "activo": true,
@@ -1254,7 +1202,7 @@
    "muertos": [],
    "nombre": "DoramasMp4Cyou",
    "nota": "Canal dedicada exclusivamente al dorama",
-   "sha": "8313554c71fb2b57"
+   "sha": "11583e6816faef21"
   },
   "doramasorg": {
    "activo": true,
@@ -1326,7 +1274,7 @@
    ],
    "nombre": "EliFilms",
    "nota": "Canal con enlaces Streaming y Torrent. Películas por géneros, año. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "aaccb070eb57a5b1"
+   "sha": "5df989a7745e3a7c"
   },
   "elitetorrent": {
    "activo": true,
@@ -1422,7 +1370,7 @@
    ],
    "nombre": "EntrePeliculasySeries",
    "nota": "Películas por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "e967e5bab5e4089e"
+   "sha": "fa743e10497d733b"
   },
   "estrenosanime": {
    "activo": true,
@@ -1438,7 +1386,7 @@
    "muertos": [],
    "nombre": "EstrenosAnime",
    "nota": "Web dedicada exclusivamente al anime",
-   "sha": "a00ca491af3ead79"
+   "sha": "cfbb654cc7bf7e6d"
   },
   "estrenoscinesaa": {
    "activo": true,
@@ -1532,7 +1480,7 @@
    "muertos": [],
    "nombre": "GnulaTv",
    "nota": "Películas por géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "80fe8c27bb02cf0d"
+   "sha": "f7b4eb668aca2d1f"
   },
   "grantorrent": {
    "activo": true,
@@ -1678,24 +1626,7 @@
    ],
    "nombre": "HdFull",
    "nota": "Películas por géneros. Series por Géneros. Categoría Novelas. Dispone de varios posibles dominios. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "ec8f00311846a844"
-  },
-  "henaojara": {
-   "activo": false,
-   "categorias": [
-    "tvshow"
-   ],
-   "host": "https://henaojara.com/",
-   "idiomas": [
-    "cast",
-    "lat",
-    "vose",
-    "vo"
-   ],
-   "muertos": [],
-   "nombre": "HenaOjara",
-   "nota": "Web CERRADA. Web dedicada exclusivamente al anime.",
-   "sha": "22d9bc92172fae2f"
+   "sha": "3f6e7a1cf0d25cb8"
   },
   "henaojaran": {
    "activo": true,
@@ -1733,7 +1664,7 @@
    ],
    "nombre": "HomeCine",
    "nota": "Películas por géneros, años y países. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "c6e630eccb70c73c"
+   "sha": "0ff011e1d70e41b3"
   },
   "ikucomics": {
    "activo": true,
@@ -1783,7 +1714,7 @@
    "muertos": [],
    "nombre": "Kindor",
    "nota": "Películas por géneros. Series por Géneros",
-   "sha": "a386761f8cd86850"
+   "sha": "727aa33302d0926c"
   },
   "lacartoons": {
    "activo": true,
@@ -1878,7 +1809,7 @@
    "muertos": [],
    "nombre": "MegaDedeOficial",
    "nota": "Películas por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "d7b3e5e358201b70"
+   "sha": "1f0802a641d89c1e"
   },
   "mejortorrentapp": {
    "activo": true,
@@ -1887,7 +1818,7 @@
     "tvshow",
     "torrent"
    ],
-   "host": "https://www47.mejortorrent.eu",
+   "host": "https://www48.mejortorrent.eu",
    "idiomas": [
     "cast"
    ],
@@ -1939,11 +1870,12 @@
     "https://www43.mejortorrent.eu",
     "https://www44.mejortorrent.eu",
     "https://www45.mejortorrent.eu",
-    "https://www46.mejortorrent.eu"
+    "https://www46.mejortorrent.eu",
+    "https://www47.mejortorrent.eu"
    ],
    "nombre": "MejorTorrentApp",
    "nota": "Canal con enlaces Torrent exclusivamente. Películas por géneros. También Series y Documentales. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "620a99ff54cf6a13"
+   "sha": "12dd2bf524c2a646"
   },
   "mirandogratis": {
    "activo": true,
@@ -1959,7 +1891,7 @@
    "muertos": [],
    "nombre": "MirandoGratis",
    "nota": "Películas por géneros.",
-   "sha": "84ae466c4da32b67"
+   "sha": "247c0d19dbb39641"
   },
   "mitorrent": {
    "activo": true,
@@ -1996,23 +1928,6 @@
    "nombre": "MonosChinos",
    "nota": "Web dedicada exclusivamente al anime.",
    "sha": "f3dd32353e07e003"
-  },
-  "monoschinos2": {
-   "activo": false,
-   "categorias": [
-    "tvshow"
-   ],
-   "host": "https://vww.monoschinos2.net/",
-   "idiomas": [
-    "cast",
-    "lat",
-    "vose",
-    "vo"
-   ],
-   "muertos": [],
-   "nombre": "MonosChinos2",
-   "nota": "Web CERRADA. Web dedicada exclusivamente al anime.",
-   "sha": "00241e69631971af"
   },
   "monoschinosst": {
    "activo": true,
@@ -2172,7 +2087,7 @@
    "muertos": [],
    "nombre": "PanDramaIo",
    "nota": "Web dedicada exclusivamente al dorama",
-   "sha": "61438d9c67648011"
+   "sha": "67c00a66866a22a7"
   },
   "pasateatorrent": {
    "activo": true,
@@ -2205,7 +2120,7 @@
    "muertos": [],
    "nombre": "PeliculasOnline",
    "nota": "Películas por géneros. También Series.",
-   "sha": "c30565a4ad97105e"
+   "sha": "b8ad9b2c834df664"
   },
   "peliculaspro": {
    "activo": true,
@@ -2222,7 +2137,7 @@
    "muertos": [],
    "nombre": "PeliculasPro",
    "nota": "Películas por géneros. También Series. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "a45c303c30f62b3b"
+   "sha": "4b5e0b248ecc84dd"
   },
   "pelis182": {
    "activo": true,
@@ -2237,7 +2152,7 @@
    "muertos": [],
    "nombre": "Pelis182",
    "nota": "Películas por géneros. También Series.",
-   "sha": "67145f5bdf22bd04"
+   "sha": "a77baa26c7280a55"
   },
   "pelisflix": {
    "activo": true,
@@ -2245,16 +2160,21 @@
     "movie",
     "tvshow"
    ],
-   "host": "https://pelisflix1.forum/",
+   "host": "https://pelisflix1.gold/",
    "idiomas": [
     "cast",
     "lat",
     "vose"
    ],
-   "muertos": [],
+   "muertos": [
+    "https://pelisflix1.guru/",
+    "https://pelisflix1.center/",
+    "https://pelisflix1.team/",
+    "https://pelisflix1.forum/"
+   ],
    "nombre": "PelisFlix",
    "nota": "Películas por géneros. Series por Géneros.",
-   "sha": "4a20fd7725aef9a4"
+   "sha": "e8b6051df720351e"
   },
   "pelisforte": {
    "activo": true,
@@ -2274,7 +2194,7 @@
    ],
    "nombre": "PelisForte",
    "nota": "Películas por idiomas, géneros y año. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "927b169a3fa92160"
+   "sha": "2461d2123aa29b69"
   },
   "pelisgratishd": {
    "activo": true,
@@ -2291,7 +2211,7 @@
    "muertos": [],
    "nombre": "PelisGratisHd",
    "nota": "Películas por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "d8c48f0b79297685"
+   "sha": "1bd3bdcafa7ded56"
   },
   "pelismaraton": {
    "activo": false,
@@ -2330,7 +2250,7 @@
    ],
    "nombre": "PelisMart",
    "nota": "Películas por géneros, año. También Series",
-   "sha": "a8283a8737a2a4e9"
+   "sha": "45aead36b8576124"
   },
   "pelispanda": {
    "activo": true,
@@ -2387,7 +2307,7 @@
    "muertos": [],
    "nombre": "PelisPediaIs",
    "nota": "Películas por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "60219fe6d3f43256"
+   "sha": "d8458c0889844744"
   },
   "pelisplanet": {
    "activo": false,
@@ -2442,7 +2362,7 @@
    ],
    "nombre": "PelisPlusHdLat",
    "nota": "Películas por géneros y años. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "f2eeedcdcc340ddd"
+   "sha": "d3229747817f6241"
   },
   "pelisplushdnz": {
    "activo": true,
@@ -2466,7 +2386,7 @@
    ],
    "nombre": "PelisPlusHdNz",
    "nota": "Películas por géneros y años. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "1e13e291c283df19"
+   "sha": "38bde00c04b6d48d"
   },
   "pelisretro": {
    "activo": false,
@@ -2514,7 +2434,7 @@
    "muertos": [],
    "nombre": "PelisySeries",
    "nota": "Canal con enlaces Streaming y Torrent. Películas por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "cee3c1c9344f7b36"
+   "sha": "4ce2e50a8dc66e05"
   },
   "playdede": {
    "activo": false,
@@ -2551,23 +2471,6 @@
    "nota": "Web CERRADA. Películas por géneros. También Series.",
    "sha": ""
   },
-  "plushd": {
-   "activo": false,
-   "categorias": [
-    "movie",
-    "tvshow"
-   ],
-   "host": "https://tioplus.app/",
-   "idiomas": [
-    "cast",
-    "lat",
-    "vose"
-   ],
-   "muertos": [],
-   "nombre": "PlusHd",
-   "nota": "Web CERRADA. Películas por géneros y años. Series por Géneros.",
-   "sha": "173cd3cbd66b0f23"
-  },
   "poseidonhd2": {
    "activo": true,
    "categorias": [
@@ -2586,7 +2489,7 @@
    ],
    "nombre": "PoseidonHd2",
    "nota": "Películas por géneros. También Series. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "8f6116e0200819d6"
+   "sha": "95110d9cd168b397"
   },
   "repelis": {
    "activo": false,
@@ -2619,7 +2522,7 @@
    "muertos": [],
    "nombre": "RePelis28",
    "nota": "Películas por géneros. Series por Géneros.",
-   "sha": "c92561311f913a8f"
+   "sha": "e3bb9900d9df37a1"
   },
   "repelishd": {
    "activo": true,
@@ -2647,7 +2550,7 @@
    ],
    "nombre": "RePelisHd",
    "nota": "Películas por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "fa249752cb127a1e"
+   "sha": "97443615de40e3a3"
   },
   "retrocinema": {
    "activo": true,
@@ -2795,7 +2698,7 @@
    ],
    "nombre": "SeriesKao",
    "nota": "Películas por géneros, año. Series por Géneros.",
-   "sha": "98d893daab31a6d2"
+   "sha": "4206bedc8105c60c"
   },
   "serieslan": {
    "activo": false,
@@ -2980,7 +2883,7 @@
    "muertos": [],
    "nombre": "SeriesYonkisSx",
    "nota": "Canal con enlaces Streaming y Torrent. Películas por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "59e945faf8e1afea"
+   "sha": "3a0d8fe54ae41cd5"
   },
   "sigloxx": {
    "activo": true,
@@ -3105,24 +3008,7 @@
    "muertos": [],
    "nombre": "TioDonghua",
    "nota": "Web dedicada exclusivamente al anime. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "f4466434d9951bda"
-  },
-  "todocineclasico": {
-   "activo": false,
-   "categorias": [
-    "movie"
-   ],
-   "host": "",
-   "idiomas": [
-    "cast",
-    "lat",
-    "vose",
-    "vo"
-   ],
-   "muertos": [],
-   "nombre": "TodoCineClasico",
-   "nota": "Web ANULADA. Películas clásicas por géneros.",
-   "sha": "bc0499e9e3f4f2a2"
+   "sha": "f31c4994084a4659"
   },
   "topdocumentaryfilms": {
    "activo": true,
@@ -3136,7 +3022,7 @@
    "muertos": [],
    "nombre": "TopDocumentaryFilms",
    "nota": "Documentales en versión original.",
-   "sha": "0a958f423a07762c"
+   "sha": "bf0454da46232fbc"
   },
   "trailers": {
    "activo": true,
@@ -3195,7 +3081,7 @@
    "muertos": [],
    "nombre": "UltraPelis",
    "nota": "Películas por géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "51eac221487263e7"
+   "sha": "8920e82eb9341dc6"
   },
   "veranime": {
    "activo": true,
@@ -3257,7 +3143,7 @@
    "muertos": [],
    "nombre": "VerPelis",
    "nota": "Películas por géneros. Series por Géneros.",
-   "sha": "707d18eebd487e06"
+   "sha": "ee58332019fc2c0d"
   },
   "vision": {
    "activo": true,
@@ -3322,25 +3208,6 @@
    "nota": "Canal con varios Sub-Canales. Documentales en castellano.",
    "sha": "c0a84e2c106c34a0"
   },
-  "ytsoficial": {
-   "activo": true,
-   "categorias": [
-    "torrent",
-    "movie",
-    "tvshow"
-   ],
-   "host": "https://en.yts-official.com",
-   "idiomas": [
-    "cast",
-    "lat",
-    "vose",
-    "vo"
-   ],
-   "muertos": [],
-   "nombre": "YtsOficial",
-   "nota": "Canal con enlaces Torrent exclusivamente. Películas por géneros y años. Series por Géneros y años.",
-   "sha": "1c48765bd0c0c640"
-  },
   "zonahindi": {
    "activo": true,
    "categorias": [
@@ -3388,7 +3255,7 @@
    "sha": "840a0f9a40da7658"
   }
  },
- "generado": "2026-12-05T16:25:37+00:00",
- "origen": "repobal/base v4.0.34 + repobal/fix (117 archivos)",
- "version": "4.0.34"
+ "generado": "2026-12-09T22:31:06+00:00",
+ "origen": "repobal/base v4.0.35 + repobal/fix (1 archivos)",
+ "version": "4.0.35"
 }
