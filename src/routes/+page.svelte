@@ -1379,12 +1379,19 @@
       hasMore = page < totalPages && resp.results.length > 0;
     } catch (e) {
       if (gen !== loadGen) return; // el error es de una carga ya descartada
-      listError = String(e);
       if (append) {
+        listError = String(e);
         // Error transitorio (429/red): revertir página y dejar hasMore
         // intacto para que el próximo scroll reintente.
         page -= 1;
+      } else if (silencioso && items.length) {
+        // Falló la revalidación en segundo plano: lo que ya está en pantalla
+        // sigue sirviendo. Antes se vaciaba el grid entero y parecía que los
+        // títulos "desaparecían" solos.
+        console.warn("[loadList] revalidación falló, se conserva la lista:", e);
+        hasMore = true;
       } else {
+        listError = String(e);
         items = [];
         hasMore = false;
       }

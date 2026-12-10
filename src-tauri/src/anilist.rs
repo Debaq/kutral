@@ -15,7 +15,7 @@
 // fragmento TMDb — el frontend detecta el prefijo http.
 
 use crate::{EpisodeMini, PersonMini, SeasonMini, TmdbItem, TmdbListResp};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant};
@@ -72,6 +72,17 @@ fn mark_anilist_down(why: &str) {
     *g = Some(Instant::now() + Duration::from_secs(ANILIST_RETRY_MIN * 60));
 }
 
+/// Límite de peticiones (429): AniList está sana, solo pide esperar. Se pausa
+/// lo que ella diga (≈1 min) en vez de los 10 min de una caída real — antes un
+/// solo 429 dejaba toda la pestaña sin fichas durante 10 minutos.
+fn mark_anilist_limitada(espera: Duration) {
+    let mut g = anilist_gate().lock().unwrap_or_else(|e| e.into_inner());
+    if g.is_none() {
+        eprintln!("[anilist] límite de peticiones → pausa de {} s", espera.as_secs());
+    }
+    *g = Some(Instant::now() + espera);
+}
+
 fn mark_anilist_up() {
     let mut g = anilist_gate().lock().unwrap_or_else(|e| e.into_inner());
     if g.is_some() {
@@ -84,35 +95,86 @@ fn mark_anilist_up() {
 // GraphQL plumbing
 // ========================================================================
 
-/// Toda salida por error de acá se considera "AniList no está sirviendo":
-/// red caída, status != 2xx o `errors` en el cuerpo (que es como viaja el 403
-/// de "API temporarily disabled" — llega con HTTP 200 y el error adentro).
-/// Un "media no encontrado" NO pasa por acá: eso es un 200 con `data: null`,
-/// y lo distingue quien llama.
-async fn gql(query: &str, variables: serde_json::Value) -> Result<serde_json::Value, String> {
-    let out = gql_inner(query, variables).await;
-    match &out {
-        Ok(_) => mark_anilist_up(),
-        Err(e) => mark_anilist_down(e),
-    }
-    out
+struct GqlError {
+    msg: String,
+    /// `Some` = límite de peticiones (429): cuánto pide esperar AniList.
+    espera: Option<Duration>,
 }
 
-async fn gql_inner(query: &str, variables: serde_json::Value) -> Result<serde_json::Value, String> {
+impl GqlError {
+    fn caida(msg: String) -> Self {
+        Self { msg, espera: None }
+    }
+}
+
+/// Tres salidas, y no significan lo mismo:
+/// - red caída, 5xx o `errors` en el cuerpo (así viaja el 403 de "API
+///   temporarily disabled") → AniList no está sirviendo: respaldo 10 min.
+/// - 429 → AniList está sana pero pide esperar (30 peticiones/min): pausa
+///   corta, la que diga `Retry-After`.
+/// - 404 "Not Found" NO es error: es un media que no existe. Sale como `Ok`
+///   con `Media: null` y lo distingue quien llama. (Antes un solo id borrado
+///   marcaba toda AniList como caída.)
+///
+/// Con la compuerta cerrada no se manda nada: insistir durante un 429 solo
+/// alarga el castigo.
+async fn gql(query: &str, variables: serde_json::Value) -> Result<serde_json::Value, String> {
+    if anilist_is_down() {
+        return Err("anilist en pausa".into());
+    }
+    match gql_inner(query, variables).await {
+        Ok(v) => {
+            mark_anilist_up();
+            Ok(v)
+        }
+        Err(e) => {
+            match e.espera {
+                Some(d) => mark_anilist_limitada(d),
+                None => mark_anilist_down(&e.msg),
+            }
+            Err(e.msg)
+        }
+    }
+}
+
+async fn gql_inner(
+    query: &str,
+    variables: serde_json::Value,
+) -> Result<serde_json::Value, GqlError> {
     let body = serde_json::json!({ "query": query, "variables": variables });
-    let resp = http()?
+    let resp = http()
+        .map_err(GqlError::caida)?
         .post(GRAPHQL_URL)
         .json(&body)
         .send()
         .await
-        .map_err(|e| format!("anilist red: {e}"))?;
+        .map_err(|e| GqlError::caida(format!("anilist red: {e}")))?;
     let status = resp.status();
-    let v: serde_json::Value = resp.json().await.map_err(|e| format!("anilist parse: {e}"))?;
+    if status == reqwest::StatusCode::TOO_MANY_REQUESTS {
+        let seg = resp
+            .headers()
+            .get("retry-after")
+            .and_then(|h| h.to_str().ok())
+            .and_then(|t| t.trim().parse::<u64>().ok())
+            .unwrap_or(60)
+            .clamp(5, 120);
+        return Err(GqlError {
+            msg: "anilist 429 (límite de peticiones)".into(),
+            espera: Some(Duration::from_secs(seg)),
+        });
+    }
+    let v: serde_json::Value = resp
+        .json()
+        .await
+        .map_err(|e| GqlError::caida(format!("anilist parse: {e}")))?;
+    if status == reqwest::StatusCode::NOT_FOUND {
+        return Ok(v["data"].clone());
+    }
     if let Some(errs) = v.get("errors").filter(|e| !e.is_null()) {
-        return Err(format!("anilist gql: {errs}"));
+        return Err(GqlError::caida(format!("anilist gql: {errs}")));
     }
     if !status.is_success() {
-        return Err(format!("anilist {status}"));
+        return Err(GqlError::caida(format!("anilist {status}")));
     }
     Ok(v["data"].clone())
 }
@@ -221,6 +283,7 @@ pub async fn anilist_discover(
             Err(e) => eprintln!("[anilist] discover falló: {e}"),
         }
     }
+    let de_anilist = resp.is_some();
     let resp = match resp {
         Some(r) => r,
         None => crate::kitsu::discover(page, sort, genres, search, season, season_year, ninos)
@@ -229,7 +292,10 @@ pub async fn anilist_discover(
     };
     // Vacío no se cachea: suele ser AniList/Kitsu fallando, no un catálogo
     // realmente vacío, y quedaría clavado 12 horas.
-    if !buscando && !resp.results.is_empty() {
+    // Lo del respaldo tampoco: una página de Kitsu guardada quedaba mezclada
+    // horas entre las de AniList (otro orden, otros ids → títulos repetidos o
+    // que faltan) aunque AniList hubiera vuelto al minuto.
+    if de_anilist && !buscando && !resp.results.is_empty() {
         if let Ok(json) = serde_json::to_string(&resp) {
             crate::cache::lista_put(&app, &clave, &json);
         }
@@ -393,22 +459,55 @@ pub(crate) async fn anizip_fetch_by(
     param: &'static str,
     id: u64,
 ) -> Result<serde_json::Value, String> {
+    let ttl = Duration::from_secs(ANIZIP_TTL_H * 3600);
     if let Some(e) = anizip_cache().lock().unwrap_or_else(|e| e.into_inner()).get(&(param, id)) {
-        if e.at.elapsed() < Duration::from_secs(ANIZIP_TTL_H * 3600) {
+        if e.at.elapsed() < ttl {
             return Ok(e.data.clone());
         }
     }
-    let url = format!("{ANIZIP_BASE}{param}={id}");
-    let resp = http()?.get(&url).send().await.map_err(|e| format!("anizip red: {e}"))?;
+    let recordar = |at: Instant, v: &serde_json::Value| {
+        anizip_cache()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .insert((param, id), AnizipEntry { at, data: v.clone() });
+    };
+    // Disco: sobrevive al cierre de la app. De acá salen los ids cruzados
+    // (kitsu/imdb) que habilitan "Descubrir", así que perderlos = título que
+    // no se puede abrir.
+    let clave = format!("{param}:{id}");
+    let en_disco = crate::cache::anime_get("anizip", &clave).and_then(|(json, edad)| {
+        let v = serde_json::from_str::<serde_json::Value>(&json).ok()?;
+        Some((v, Duration::from_millis(edad as u64)))
+    });
+    if let Some((v, edad)) = &en_disco {
+        if *edad < ttl {
+            recordar(Instant::now().checked_sub(*edad).unwrap_or_else(Instant::now), v);
+            return Ok(v.clone());
+        }
+    }
+    match anizip_bajar(&format!("{ANIZIP_BASE}{param}={id}")).await {
+        Ok(v) => {
+            recordar(Instant::now(), &v);
+            crate::cache::anime_put("anizip", &clave, &v.to_string());
+            Ok(v)
+        }
+        // La red falló: lo guardado sirve aunque esté vencido.
+        Err(e) => match en_disco {
+            Some((v, _)) => {
+                eprintln!("[anizip] {clave} falló ({e}) → se usa lo guardado");
+                Ok(v)
+            }
+            None => Err(e),
+        },
+    }
+}
+
+async fn anizip_bajar(url: &str) -> Result<serde_json::Value, String> {
+    let resp = http()?.get(url).send().await.map_err(|e| format!("anizip red: {e}"))?;
     if !resp.status().is_success() {
         return Err(format!("anizip {}", resp.status()));
     }
-    let v: serde_json::Value = resp.json().await.map_err(|e| format!("anizip parse: {e}"))?;
-    anizip_cache()
-        .lock()
-        .unwrap_or_else(|e| e.into_inner())
-        .insert((param, id), AnizipEntry { at: Instant::now(), data: v.clone() });
-    Ok(v)
+    resp.json().await.map_err(|e| format!("anizip parse: {e}"))
 }
 
 async fn anizip_fetch(anilist_id: u64) -> Result<serde_json::Value, String> {
@@ -577,7 +676,7 @@ pub async fn anizip_episodes(anilist_id: u64) -> Result<Vec<EpisodeMini>, String
 // Comando: detalle (shape compatible con tmdb_detail + IDs anime)
 // ========================================================================
 
-#[derive(Serialize)]
+#[derive(Serialize, Deserialize, Clone)]
 pub struct AnimeDetail {
     pub id: u64,
     pub media_type: String, // "tv" (o "movie" si format MOVIE → fuentes directo)
@@ -618,10 +717,137 @@ pub async fn anilist_detail(id: u64, api_key: Option<String>) -> Result<AnimeDet
     if let Some(kid) = crate::kitsu::split_id(id) {
         return crate::kitsu::detail(kid, &key).await;
     }
-    if anilist_is_down() {
-        return Err("El detalle de este anime no está disponible: AniList no responde.".into());
+    // Ficha ya armada: volver a pasar por una card no gasta peticiones. Con
+    // 30 por minuto de tope, recorrer el catálogo las agotaba en segundos.
+    let clave = (id, !key.is_empty());
+    if let Some(d) = detalle_cache_get(clave) {
+        return Ok(d);
     }
-    detail_anilist(id, &key).await
+    // Disco: la ficha ya vista en otra sesión. Fresca → ni se toca la red.
+    let en_disco = detalle_disco_get(clave);
+    if let Some((g, edad)) = &en_disco {
+        if *edad < g.vigencia() {
+            detalle_cache_put(clave, &g.d);
+            return Ok(g.d.clone());
+        }
+    }
+    if !anilist_is_down() {
+        match detail_anilist(id, &key).await {
+            Ok((d, completo, terminado)) => {
+                // Sin ani.zip la ficha sale sin ids cruzados: no se guarda,
+                // así el próximo intento puede traerlos.
+                if completo {
+                    detalle_cache_put(clave, &d);
+                    detalle_disco_put(clave, &d, terminado);
+                }
+                return Ok(d);
+            }
+            Err(e) => eprintln!("[anilist] detalle {id} falló: {e}"),
+        }
+    }
+    // AniList en pausa o caída. Primero la ficha guardada aunque esté vencida
+    // (es la completa: reparto, temporada); si nunca se vio, sale por Kitsu.
+    // Antes acá se devolvía un error y TODO el anime quedaba sin poder abrirse
+    // mientras durara la pausa.
+    if let Some((g, _)) = en_disco {
+        return Ok(g.d);
+    }
+    detalle_por_kitsu(id, &key).await
+}
+
+/// Lo que se guarda en disco por ficha. `terminado` decide cuánto dura: un
+/// anime que ya acabó casi no cambia; uno en emisión suma capítulos.
+#[derive(Serialize, Deserialize)]
+struct DetalleGuardado {
+    terminado: bool,
+    d: AnimeDetail,
+}
+
+impl DetalleGuardado {
+    fn vigencia(&self) -> Duration {
+        let horas = if self.terminado { 30 * 24 } else { 12 };
+        Duration::from_secs(horas * 3600)
+    }
+}
+
+fn clave_disco((id, es): ClaveDetalle) -> String {
+    format!("{id}:{}", if es { "es" } else { "orig" })
+}
+
+fn detalle_disco_get(clave: ClaveDetalle) -> Option<(DetalleGuardado, Duration)> {
+    let (json, edad) = crate::cache::anime_get("detalle", &clave_disco(clave))?;
+    let g = serde_json::from_str::<DetalleGuardado>(&json).ok()?;
+    Some((g, Duration::from_millis(edad as u64)))
+}
+
+fn detalle_disco_put(clave: ClaveDetalle, d: &AnimeDetail, terminado: bool) {
+    let g = DetalleGuardado { terminado, d: d.clone() };
+    if let Ok(json) = serde_json::to_string(&g) {
+        crate::cache::anime_put("detalle", &clave_disco(clave), &json);
+    }
+}
+
+/// Respaldo del detalle para un id de AniList: ani.zip lo traduce a Kitsu.
+/// La ficha conserva el id de AniList — es el que tiene la card, el historial
+/// y el que `anizip_episodes` sabe resolver.
+async fn detalle_por_kitsu(anilist_id: u64, api_key: &str) -> Result<AnimeDetail, String> {
+    const SIN: &str = "No se pudo cargar la ficha de este anime. Prueba de nuevo en un momento.";
+    let z = anizip_fetch(anilist_id).await.map_err(|e| format!("{SIN} ({e})"))?;
+    let kid = extract_ids(&z).kitsu_id.ok_or_else(|| SIN.to_string())?;
+    let mut d = crate::kitsu::detail(kid, api_key).await.map_err(|e| format!("{SIN} ({e})"))?;
+    d.id = anilist_id;
+    Ok(d)
+}
+
+const DETALLE_TTL_MIN: u64 = 60;
+
+type ClaveDetalle = (u64, bool);
+
+fn detalle_cache() -> &'static Mutex<HashMap<ClaveDetalle, (Instant, AnimeDetail)>> {
+    static CACHE: OnceLock<Mutex<HashMap<ClaveDetalle, (Instant, AnimeDetail)>>> = OnceLock::new();
+    CACHE.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+fn detalle_cache_get(clave: ClaveDetalle) -> Option<AnimeDetail> {
+    let c = detalle_cache().lock().unwrap_or_else(|e| e.into_inner());
+    c.get(&clave)
+        .filter(|(at, _)| at.elapsed() < Duration::from_secs(DETALLE_TTL_MIN * 60))
+        .map(|(_, d)| d.clone())
+}
+
+fn detalle_cache_put(clave: ClaveDetalle, d: &AnimeDetail) {
+    detalle_cache()
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .insert(clave, (Instant::now(), d.clone()));
+}
+
+/// PREQUEL TV de cada media ya consultado (`None` = no tiene). Las relaciones
+/// no cambian, y sin esto cada ficha de una saga larga volvía a subir toda la
+/// cadena: hasta 12 peticiones de las 30 por minuto que da AniList.
+fn precuela_cache() -> &'static Mutex<HashMap<u64, Option<u64>>> {
+    static CACHE: OnceLock<Mutex<HashMap<u64, Option<u64>>>> = OnceLock::new();
+    CACHE.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+/// `Some(None)` = se sabe que no tiene precuela; `None` = no se sabe.
+/// Memoria primero, después disco (no vence).
+fn precuela_get(id: u64) -> Option<Option<u64>> {
+    if let Some(p) = precuela_cache().lock().unwrap_or_else(|e| e.into_inner()).get(&id) {
+        return Some(*p);
+    }
+    let (json, _) = crate::cache::anime_get("precuela", &id.to_string())?;
+    let p = serde_json::from_str::<Option<u64>>(&json).ok()?;
+    precuela_cache().lock().unwrap_or_else(|e| e.into_inner()).insert(id, p);
+    Some(p)
+}
+
+fn precuela_put(id: u64, precuela: Option<u64>) {
+    let previa = precuela_cache().lock().unwrap_or_else(|e| e.into_inner()).insert(id, precuela);
+    if previa != Some(precuela) {
+        let json = precuela.map(|p| p.to_string()).unwrap_or_else(|| "null".into());
+        crate::cache::anime_put("precuela", &id.to_string(), &json);
+    }
 }
 
 /// Sinopsis en español si TMDb la tiene; si no, la original que ya venía.
@@ -669,6 +895,11 @@ async fn climb_season_number(first: &serde_json::Value) -> u32 {
     let mut next = tv_prequel_id(first);
     for _ in 0..12 {
         let Some(id) = next else { break };
+        if let Some(p) = precuela_get(id) {
+            n += 1;
+            next = p;
+            continue;
+        }
         let query = "query ($id: Int) {
           Media(id: $id, type: ANIME) {
             relations { edges { relationType(version: 2) node { id format } } }
@@ -681,11 +912,14 @@ async fn climb_season_number(first: &serde_json::Value) -> u32 {
         }
         n += 1;
         next = tv_prequel_id(m);
+        precuela_put(id, next);
     }
     n
 }
 
-async fn detail_anilist(id: u64, api_key: &str) -> Result<AnimeDetail, String> {
+/// Devuelve la ficha y dos datos para la caché: si salió completa (ani.zip
+/// contestó, así que trae los ids cruzados) y si el anime ya terminó.
+async fn detail_anilist(id: u64, api_key: &str) -> Result<(AnimeDetail, bool, bool), String> {
     let query = "query ($id: Int) {
       Media(id: $id, type: ANIME) {
         id idMal
@@ -795,7 +1029,14 @@ async fn detail_anilist(id: u64, api_key: &str) -> Result<AnimeDetail, String> {
     // película no tiene "temporada".
     let season_num = if is_movie { 1 } else { climb_season_number(m).await };
 
-    Ok(AnimeDetail {
+    let completo = anizip.is_ok();
+    let terminado = m["status"].as_str() == Some("FINISHED");
+    // De paso queda anotada la precuela de ESTE anime: cuando se abra su
+    // secuela, la cadena ya no necesita preguntar por él.
+    if !is_movie {
+        precuela_put(id, tv_prequel_id(m));
+    }
+    let d = AnimeDetail {
         id: m["id"].as_u64().unwrap_or(id),
         media_type: if is_movie { "movie" } else { "tv" }.into(),
         title: media_title(m),
@@ -833,7 +1074,8 @@ async fn detail_anilist(id: u64, api_key: &str) -> Result<AnimeDetail, String> {
         anidb_id: ids.anidb_id,
         trailer_youtube,
         format,
-    })
+    };
+    Ok((d, completo, terminado))
 }
 
 /// Géneros AniList → etiqueta en español neutro para la UI.
@@ -945,7 +1187,7 @@ mod tests {
     #[tokio::test]
     #[ignore]
     async fn temporada_2_de_una_saga_no_se_muestra_como_1() {
-        let d = detail_anilist(185542, "").await.expect("detalle");
+        let (d, _, _) = detail_anilist(185542, "").await.expect("detalle");
         assert_eq!(d.title, "Skeleton Knight in Another World Season 2");
         assert_eq!(
             d.seasons.first().map(|s| s.season_number),

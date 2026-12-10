@@ -153,7 +153,7 @@ pub struct TmdbDetail {
     pub sensitive_themes: Vec<String>,
 }
 
-#[derive(Serialize)]
+#[derive(Serialize, Deserialize, Clone)]
 pub struct SeasonMini {
     pub season_number: u32,
     pub episode_count: u32,

@@ -8,6 +8,11 @@
 //!   - JSON en `app_cache_dir/listas/`: páginas enteras de discover, que son
 //!     blobs grandes y se leen de una sola vez.
 //!
+//!   - SQLite también para el anime (`cache_anime`): fichas de AniList,
+//!     mapeos de ani.zip y precuelas. AniList da 30 peticiones por minuto, así
+//!     que lo ya visto se guarda y, si la red falla, se sirve aunque esté
+//!     vencido.
+//!
 //! Las tablas se crean acá con IF NOT EXISTS y NO en la lista de migraciones
 //! de tauri-plugin-sql: esas corren recién cuando el front hace Database.load,
 //! y estos comandos pueden pegarle a la DB antes de que eso pase.
@@ -69,6 +74,13 @@ fn open_db(app: &AppHandle) -> Result<rusqlite::Connection, String> {
             wins         INTEGER NOT NULL,
             nominations  INTEGER NOT NULL,
             ts           INTEGER NOT NULL
+         );
+         CREATE TABLE IF NOT EXISTS cache_anime (
+            tipo         TEXT    NOT NULL,
+            clave        TEXT    NOT NULL,
+            json         TEXT    NOT NULL,
+            ts           INTEGER NOT NULL,
+            PRIMARY KEY (tipo, clave)
          );",
     )
     .map_err(|e| format!("create tables: {e}"))?;
@@ -150,6 +162,53 @@ pub fn awards_put(app: &AppHandle, imdb_id: &str, wins: u32, nominations: u32) {
     );
     if let Err(e) = r {
         eprintln!("[cache] awards_put: {e}");
+    }
+}
+
+// --- anime (AniList / ani.zip) ---------------------------------------------
+//
+// Almacén clave → JSON, separado por `tipo` ("detalle", "anizip", "precuela").
+// Acá NO se decide el vencimiento: se devuelve la edad y quien llama resuelve
+// si le sirve fresco, o vencido porque la red no contesta. Usa el AppHandle
+// global porque varias de estas rutas no lo reciben; sin él (tests) no hay
+// caché y se va a la red.
+
+/// Fichas y mapeos que nadie abrió en este tiempo se borran al arrancar.
+pub const TTL_ANIME_PURGA_MS: i64 = 180 * 24 * 3600 * 1000;
+
+/// JSON guardado y su edad en ms. Sin límite de edad.
+pub fn anime_get(tipo: &str, clave: &str) -> Option<(String, i64)> {
+    let conn = open_db(APP.get()?).ok()?;
+    conn.query_row(
+        "SELECT json, ts FROM cache_anime WHERE tipo = ?1 AND clave = ?2",
+        rusqlite::params![tipo, clave],
+        |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?)),
+    )
+    .ok()
+    .map(|(json, ts)| (json, (now_ms() - ts).max(0)))
+}
+
+pub fn anime_put(tipo: &str, clave: &str, json: &str) {
+    let Some(app) = APP.get() else { return };
+    let Ok(conn) = open_db(app) else { return };
+    let r = conn.execute(
+        "INSERT OR REPLACE INTO cache_anime (tipo, clave, json, ts) VALUES (?1, ?2, ?3, ?4)",
+        rusqlite::params![tipo, clave, json, now_ms()],
+    );
+    if let Err(e) = r {
+        eprintln!("[cache] anime_put: {e}");
+    }
+}
+
+/// Las precuelas quedan: son un número por fila y no cambian nunca.
+fn purgar_anime(app: &AppHandle) {
+    let Ok(conn) = open_db(app) else { return };
+    let r = conn.execute(
+        "DELETE FROM cache_anime WHERE tipo != 'precuela' AND ts < ?1",
+        rusqlite::params![now_ms() - TTL_ANIME_PURGA_MS],
+    );
+    if let Err(e) = r {
+        eprintln!("[cache] purgar_anime: {e}");
     }
 }
 
@@ -256,6 +315,7 @@ fn purgar_respaldo() {
 /// con cada combinación de filtros y nadie más lo limpia.
 pub fn purgar(app: &AppHandle) {
     purgar_respaldo();
+    purgar_anime(app);
     let Some(dir) = dir_listas(app) else { return };
     let Ok(rd) = std::fs::read_dir(&dir) else { return };
     let corte = now_ms() - TTL_LISTA_MS;
