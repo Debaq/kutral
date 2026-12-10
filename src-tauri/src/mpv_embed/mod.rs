@@ -2532,7 +2532,12 @@ pub fn play(
     // el último frame de la película anterior mientras el nuevo abre.
     begin_loading(title);
     eprintln!("[mpv-embed] play loadfile…");
-    mpv.command("loadfile", &[url, "replace"])
+    // Una lista HLS de internet entra por la pasarela local, que la baja con
+    // DoH: mpv resuelve con el DNS del sistema y hay operadores que bloquean
+    // ahí los dominios de video. Solo cambia lo que abre mpv; el resto de la
+    // app (y la TV) sigue viendo la URL original.
+    let abrir = crate::hls_local::para_mpv(url);
+    mpv.command("loadfile", &[abrir.as_str(), "replace"])
         .map_err(|e| format!("loadfile: {e}"))?;
     eprintln!("[mpv-embed] play loadfile OK → show_surface");
     LIVE.store(false, Ordering::SeqCst);

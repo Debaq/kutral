@@ -163,6 +163,26 @@ pub fn scrape_client() -> Result<reqwest::Client, String> {
         .clone()
 }
 
+/// Cliente para bajar VIDEO (listas y segmentos HLS de la pasarela local, ver
+/// hls_local.rs). Mismo DoH que el de scraping, pero con plazo largo: un
+/// segmento son varios MB y los 12 s de `scrape_client` lo cortarían en una
+/// conexión lenta.
+pub fn media_client() -> Result<reqwest::Client, String> {
+    static CLIENT: OnceLock<Result<reqwest::Client, String>> = OnceLock::new();
+    CLIENT
+        .get_or_init(|| {
+            let resolver = Arc::new(DohResolver::new()?);
+            reqwest::Client::builder()
+                .user_agent(SCRAPE_UA)
+                .connect_timeout(Duration::from_secs(10))
+                .timeout(Duration::from_secs(120))
+                .dns_resolver(resolver)
+                .build()
+                .map_err(|e| format!("media client: {e}"))
+        })
+        .clone()
+}
+
 /// GET de texto con UA de navegador y Referer opcional (varios reproductores
 /// embebidos exigen el Referer del sitio que los incrusta).
 pub async fn get_text(url: &str, referer: Option<&str>) -> Result<String, String> {
