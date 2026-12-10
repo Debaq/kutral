@@ -131,6 +131,12 @@ pub mod imp {
         mpv_embed::set_capitulos(on);
     }
 
+    /// El capítulo que suena tiene anterior / siguiente: sus botones en el bar.
+    #[tauri::command]
+    pub fn mpv_vecinos(anterior: bool, siguiente: bool) {
+        mpv_embed::set_vecinos(anterior, siguiente);
+    }
+
     /// Hay una TV elegida: "Pasar a la TV" en el bar.
     #[tauri::command]
     pub fn mpv_tv(on: bool) {

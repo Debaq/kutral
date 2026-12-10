@@ -51,6 +51,11 @@ static TRAILER: AtomicBool = AtomicBool::new(false);
 /// "Capítulos" para saltar a otro del mismo torrent. Lo prende el front
 /// después de cada `play()` (que lo apaga).
 static CAPITULOS: AtomicBool = AtomicBool::new(false);
+/// El capítulo que suena tiene uno antes / uno después: el bar ofrece
+/// "Capítulo anterior" y "Capítulo siguiente". Los prende el front después de
+/// cada `play()` (que los apaga): solo él sabe la lista de capítulos.
+static CAP_ANTERIOR: AtomicBool = AtomicBool::new(false);
+static CAP_SIGUIENTE: AtomicBool = AtomicBool::new(false);
 /// Hay una TV elegida: el bar ofrece "Pasar a la TV". Lo prende el front
 /// después de cada `play()` (que lo apaga).
 static TV: AtomicBool = AtomicBool::new(false);
@@ -96,9 +101,11 @@ fn mpv_key(action: &str, key: &str) {
 /// archivo trae 2+ pistas de video (ver build_bar_actions).
 #[derive(Clone, Copy, PartialEq)]
 enum BarAction {
+    PrevEp,
     SeekBack,
     Resume,
     SeekFwd,
+    NextEp,
     Subs,
     Audio,
     Video,
@@ -111,6 +118,8 @@ enum BarAction {
 impl BarAction {
     fn label(self) -> &'static str {
         match self {
+            BarAction::PrevEp => "Capítulo anterior",
+            BarAction::NextEp => "Capítulo siguiente",
             BarAction::SeekBack => "Retroceder 10s",
             BarAction::Resume => "Reanudar",
             BarAction::SeekFwd => "Avanzar 10s",
@@ -137,6 +146,16 @@ impl BarAction {
     /// pintan el fondo de la pill y el riel, que sí se ven en todas partes.
     fn shapes(self) -> Vec<Vec<(f64, f64)>> {
         match self {
+            // ▮◀ — tope y triángulo a la izquierda: va al capítulo anterior.
+            BarAction::PrevEp => vec![
+                vec![(-40.0, -32.0), (-28.0, -32.0), (-28.0, 32.0), (-40.0, 32.0)],
+                vec![(36.0, -32.0), (-22.0, 0.0), (36.0, 32.0)],
+            ],
+            // ▶▮ — espejo de PrevEp.
+            BarAction::NextEp => vec![
+                vec![(28.0, -32.0), (40.0, -32.0), (40.0, 32.0), (28.0, 32.0)],
+                vec![(-36.0, -32.0), (22.0, 0.0), (-36.0, 32.0)],
+            ],
             // ◀◀ — dos triángulos a la izquierda.
             BarAction::SeekBack => vec![
                 vec![(-4.0, -32.0), (-42.0, 0.0), (-4.0, 32.0)],
@@ -243,7 +262,17 @@ fn count_tracks(kind: &str) -> i64 {
 
 /// Construye la lista de acciones del bar. "Video" solo con 2+ pistas de video.
 fn build_bar_actions() -> Vec<BarAction> {
-    let mut v = vec![BarAction::SeekBack, BarAction::Resume, BarAction::SeekFwd];
+    // Capítulo anterior/siguiente abrazan a los de saltar: ⏮ ⏪ ⏯ ⏩ ⏭.
+    // Solo en series y anime, y solo si ese capítulo existe.
+    let capitulos = !LIVE.load(Ordering::SeqCst) && !TRAILER.load(Ordering::SeqCst);
+    let mut v = Vec::new();
+    if capitulos && CAP_ANTERIOR.load(Ordering::SeqCst) {
+        v.push(BarAction::PrevEp);
+    }
+    v.extend([BarAction::SeekBack, BarAction::Resume, BarAction::SeekFwd]);
+    if capitulos && CAP_SIGUIENTE.load(Ordering::SeqCst) {
+        v.push(BarAction::NextEp);
+    }
     // TV en vivo no lleva subtítulos (ver play_iptv).
     if !LIVE.load(Ordering::SeqCst) {
         v.push(BarAction::Subs);
@@ -265,6 +294,12 @@ fn build_bar_actions() -> Vec<BarAction> {
     }
     v.push(BarAction::Exit);
     v
+}
+
+/// Dónde cae el foco al abrir el bar: en Reanudar, esté donde esté (con
+/// "Capítulo anterior" delante ya no es la posición 1).
+fn foco_inicial(bar: &[BarAction]) -> usize {
+    bar.iter().position(|a| *a == BarAction::Resume).unwrap_or(0)
 }
 
 /// Acción al elegir un ítem del menú.
@@ -933,7 +968,7 @@ fn enter_paused() {
         let mut b = u.borrow_mut();
         b.paused = true;
         b.bar_visible = true;
-        b.focus = 1;
+        b.focus = foco_inicial(&bar);
         b.bar = bar;
     });
     if let Some(mpv) = MPV.get() {
@@ -973,7 +1008,9 @@ fn show_bar_transient() {
         let bar = build_bar_actions();
         PLAYER_UI.with(|u| {
             let mut b = u.borrow_mut();
-            b.focus = b.focus.min(bar.len().saturating_sub(1));
+            // Bar recién abierto: foco en Reanudar (su posición depende de
+            // si hay "Capítulo anterior" delante).
+            b.focus = foco_inicial(&bar);
             b.bar = bar;
         });
     }
@@ -1064,6 +1101,11 @@ fn activate_focus() {
             }
             let _ = stop();
         }
+        // Qué capítulo es el anterior/siguiente y cómo se abre lo sabe el
+        // front. El video sigue en pantalla hasta que el nuevo arranque (o
+        // hasta que haga falta mostrar la lista de fuentes).
+        Some(BarAction::PrevEp) => saltar_capitulo(-1),
+        Some(BarAction::NextEp) => saltar_capitulo(1),
         Some(BarAction::Video) => open_video_menu(),
         // La lista sale del front (sabe qué trae el pack y cómo se llama cada
         // capítulo): la arma y la abre con open_picker.
@@ -1080,6 +1122,13 @@ fn activate_focus() {
             let _ = stop();
         }
         None => {}
+    }
+}
+
+fn saltar_capitulo(dir: i32) {
+    if let Some(app) = APP.get() {
+        use tauri::Emitter;
+        let _ = app.emit("player:saltar-capitulo", dir);
     }
 }
 
@@ -1972,6 +2021,12 @@ pub fn set_capitulos(on: bool) {
     CAPITULOS.store(on, Ordering::SeqCst);
 }
 
+/// El capítulo en pantalla tiene anterior / siguiente: el bar los ofrece.
+pub fn set_vecinos(anterior: bool, siguiente: bool) {
+    CAP_ANTERIOR.store(anterior, Ordering::SeqCst);
+    CAP_SIGUIENTE.store(siguiente, Ordering::SeqCst);
+}
+
 pub fn set_tv(on: bool) {
     TV.store(on, Ordering::SeqCst);
 }
@@ -2486,6 +2541,7 @@ pub fn play(
     // Empezar algo nuevo descarta cualquier trailer y su sesión guardada.
     TRAILER.store(false, Ordering::SeqCst);
     CAPITULOS.store(false, Ordering::SeqCst);
+    set_vecinos(false, false);
     TV.store(false, Ordering::SeqCst);
     clear_pending();
     // Una película no hereda la pista de audio externa de un trailer previo.
@@ -2563,6 +2619,7 @@ pub fn play_iptv(playlist_path: &str, start: usize) -> Result<(), String> {
     let _ = mpv.set_property("sid", "no");
     TRAILER.store(false, Ordering::SeqCst);
     CAPITULOS.store(false, Ordering::SeqCst);
+    set_vecinos(false, false);
     TV.store(false, Ordering::SeqCst);
     clear_pending();
     let _ = mpv.set_property("playlist-start", start as i64);
@@ -3045,9 +3102,11 @@ mod tests {
     #[test]
     fn todo_icono_tiene_trazos_dentro_de_su_caja() {
         for a in [
+            BarAction::PrevEp,
             BarAction::SeekBack,
             BarAction::Resume,
             BarAction::SeekFwd,
+            BarAction::NextEp,
             BarAction::Subs,
             BarAction::Audio,
             BarAction::Video,

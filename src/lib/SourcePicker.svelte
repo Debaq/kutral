@@ -142,6 +142,7 @@
     anio = null,
     rdLinked,
     autoplay = false,
+    vecinos = { anterior: false, siguiente: false },
     descargarSolo = false,
     retomarSegundos = 0,
     onClose,
@@ -171,6 +172,8 @@
     anio?: number | null;
     rdLinked: boolean;
     autoplay?: boolean;
+    /** Hay capítulo anterior / siguiente: el bar del reproductor los ofrece. */
+    vecinos?: { anterior: boolean; siguiente: boolean };
     /**
      * Modo "bajar para después": la lista no reproduce nada, encola la fuente
      * elegida y vuelve. Misma búsqueda y mismo orden que al reproducir — lo
@@ -934,6 +937,7 @@
     void invoke("mpv_tv", { on: !!cast.tv }).catch(() => {});
     // Capítulo de un pack: el bar ofrece saltar a otro del mismo torrent.
     void invoke("mpv_capitulos", { on: kind !== "movie" && hayPack(clave) }).catch(() => {});
+    avisarVecinos();
     // El archivo del disco no pasa por la red: no hay cache que vigilar.
     if (!s.local) {
       void iniciarVigilancia({
@@ -2543,6 +2547,19 @@
     await mpv(["set", "sub-visibility", "yes"]);
     return true;
   }
+
+  // Botones "Capítulo anterior / siguiente" del bar. Se avisan después de cada
+  // mpv_play (que los apaga) y otra vez si la página termina de calcularlos
+  // con el video ya en pantalla.
+  function avisarVecinos() {
+    const v = kind === "movie" ? { anterior: false, siguiente: false } : vecinos;
+    void invoke("mpv_vecinos", { anterior: v.anterior, siguiente: v.siguiente }).catch(() => {});
+  }
+  $effect(() => {
+    void vecinos.anterior;
+    void vecinos.siguiente;
+    if (enMpv) avisarVecinos();
+  });
 
   async function stopMpv() {
     stopMpvPoll();

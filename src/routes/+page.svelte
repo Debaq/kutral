@@ -2489,6 +2489,94 @@
     return null;
   }
 
+  // Capítulo anterior: espejo de siguienteEpisodio. En el primero de una
+  // temporada, el último de la anterior.
+  async function anteriorEpisodio(
+    season: number,
+    episode: number,
+  ): Promise<{ season: number; episode: number; ep?: EpisodeMini } | null> {
+    if (!selected) return null;
+    const enTemporada = await cargarEpisodios(season);
+    const prev = enTemporada
+      .filter((e) => e.episode_number < episode && e.episode_number > 0)
+      .sort((a, b) => b.episode_number - a.episode_number)[0];
+    if (prev) return { season, episode: prev.episode_number, ep: prev };
+    // Sin datos de la temporada pero no es el primero: el número anterior.
+    if (!enTemporada.length && episode > 1) return { season, episode: episode - 1 };
+    if (selected.is_anime) return null;
+    const anteriores = (selected.seasons ?? [])
+      .filter((x) => x.season_number < season && x.season_number > 0 && x.episode_count > 0)
+      .sort((a, b) => b.season_number - a.season_number);
+    for (const t of anteriores) {
+      const eps = await cargarEpisodios(t.season_number);
+      const ultimo = [...eps].sort((a, b) => b.episode_number - a.episode_number)[0];
+      if (ultimo) return { season: t.season_number, episode: ultimo.episode_number, ep: ultimo };
+      return { season: t.season_number, episode: t.episode_count };
+    }
+    return null;
+  }
+
+  // ---- Capítulo anterior / siguiente desde el bar del reproductor --------
+  // El bar muestra ⏮ y ⏭ solo si ese capítulo existe: se calcula acá para el
+  // capítulo abierto y el SourcePicker se lo avisa al reproductor al lanzar.
+  type Vecino = { season: number; episode: number; ep?: EpisodeMini } | null;
+  let capAnterior: Vecino = null;
+  let capSiguiente: Vecino = null;
+  let vecinos = $state({ anterior: false, siguiente: false });
+
+  $effect(() => {
+    const sel = selected;
+    const temporada = sourcesSeason ?? 1;
+    const ep = sourcesEpisode;
+    capAnterior = null;
+    capSiguiente = null;
+    vecinos = { anterior: false, siguiente: false };
+    if (!sel || ep == null || currentKind() === "movie") return;
+    let vigente = true;
+    void Promise.all([anteriorEpisodio(temporada, ep), siguienteEpisodio(temporada, ep)]).then(
+      ([ant, sig]) => {
+        if (!vigente) return;
+        // Un capítulo con fecha futura todavía no se emitió: no hay a qué saltar.
+        const emitido = !sig?.ep?.air_date || sig.ep.air_date <= hoyISO();
+        capAnterior = ant;
+        capSiguiente = emitido ? sig : null;
+        vecinos = { anterior: !!capAnterior, siguiente: !!capSiguiente };
+      },
+    );
+    return () => {
+      vigente = false;
+    };
+  });
+
+  function saltarCapitulo(dir: number) {
+    const destino = dir < 0 ? capAnterior : capSiguiente;
+    // El video puede venir de otro título (la pill de "seguir viendo" con otra
+    // ficha abierta): acá no se sabe cuál es su capítulo vecino.
+    if (!selected || !destino || contextoActual()?.clave !== claveSel) {
+      void invoke("mpv_cmd", {
+        args: ["show-text", "Abre la ficha de la serie para cambiar de capítulo", "3000"],
+      }).catch(() => {});
+      return;
+    }
+    const rotulo = selected.is_anime
+      ? `Capítulo ${destino.episode}`
+      : `T${destino.season} · E${destino.episode}`;
+    void invoke("mpv_cmd", { args: ["show-text", `Abriendo ${rotulo}…`, "4000"] }).catch(() => {});
+    void irACapitulo(destino.season, destino.episode);
+  }
+
+  $effect(() => {
+    let un: UnlistenFn | undefined;
+    void listen<number>("player:saltar-capitulo", (e) => saltarCapitulo(e.payload)).then(
+      (u) => (un = u),
+    );
+    return () => {
+      if (un) un();
+      // Sin esta página nadie atiende los botones: que no queden puestos.
+      void invoke("mpv_vecinos", { anterior: false, siguiente: false }).catch(() => {});
+    };
+  });
+
   // Episodios de una temporada (cacheados: el menú Capítulos y la pantalla de
   // fin los piden seguido).
   const seasonEpCache = new Map<string, EpisodeMini[]>();
@@ -2941,6 +3029,7 @@
     anio={parseInt(selected.year) || null}
     rdLinked={config.rdLinked}
     autoplay={sourcesAutoplay}
+    {vecinos}
     descargarSolo={sourcesDescargar}
     retomarSegundos={reanudarDesde}
     onClose={closeSources}
