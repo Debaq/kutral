@@ -1549,7 +1549,7 @@
    "sha": "413ec9f10158ce0b"
   },
   "hdcinema": {
-   "activo": true,
+   "activo": false,
    "categorias": [
     "movie",
     "tvshow"
@@ -1563,7 +1563,7 @@
    ],
    "muertos": [],
    "nombre": "HdCinema",
-   "nota": "Películas por géneros y años. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
+   "nota": "Películas por géneros. Series por Géneros.",
    "sha": "5d9f284d7f906301"
   },
   "hdfull": {
@@ -1810,6 +1810,23 @@
    "nombre": "MegaDedeOficial",
    "nota": "Películas por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
    "sha": "1f0802a641d89c1e"
+  },
+  "megaserie": {
+   "activo": true,
+   "categorias": [
+    "movie",
+    "tvshow"
+   ],
+   "host": "",
+   "idiomas": [
+    "cast",
+    "lat",
+    "vose"
+   ],
+   "muertos": [],
+   "nombre": "MegaSerie",
+   "nota": "Películas por géneros. Series por Géneros.",
+   "sha": "facd832e1a5331fc"
   },
   "mejortorrentapp": {
    "activo": true,
@@ -2160,7 +2177,7 @@
     "movie",
     "tvshow"
    ],
-   "host": "https://pelisflix1.gold/",
+   "host": "https://pelisflix1.cafe/",
    "idiomas": [
     "cast",
     "lat",
@@ -2170,11 +2187,13 @@
     "https://pelisflix1.guru/",
     "https://pelisflix1.center/",
     "https://pelisflix1.team/",
-    "https://pelisflix1.forum/"
+    "https://pelisflix1.forum/",
+    "https://pelisflix1.gold/",
+    "https://pelisflix1.beauty/"
    ],
    "nombre": "PelisFlix",
    "nota": "Películas por géneros. Series por Géneros.",
-   "sha": "e8b6051df720351e"
+   "sha": "57cba45dd7159c40"
   },
   "pelisforte": {
    "activo": true,
@@ -2331,7 +2350,7 @@
     "movie",
     "tvshow"
    ],
-   "host": "https://pelisplushd.la/",
+   "host": "https://ww6.pelisplushd.to/",
    "idiomas": [
     "cast",
     "lat",
@@ -2358,11 +2377,12 @@
     "https://www25.pelisplushd.to/",
     "https://www26.pelisplushd.to/",
     "https://www.pelisplushd.la/",
-    "https://pelisplushd.to/"
+    "https://pelisplushd.to/",
+    "https://pelisplushd.la/"
    ],
    "nombre": "PelisPlusHdLat",
    "nota": "Películas por géneros y años. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "d3229747817f6241"
+   "sha": "9e7dc717d767aba3"
   },
   "pelisplushdnz": {
    "activo": true,
@@ -3146,7 +3166,7 @@
    "sha": "ee58332019fc2c0d"
   },
   "vision": {
-   "activo": true,
+   "activo": false,
    "categorias": [
     "movie"
    ],
@@ -3255,7 +3275,7 @@
    "sha": "840a0f9a40da7658"
   }
  },
- "generado": "2026-12-09T22:31:06+00:00",
- "origen": "repobal/base v4.0.35 + repobal/fix (1 archivos)",
+ "generado": "2026-12-13T22:54:34+00:00",
+ "origen": "repobal/base v4.0.35 + repobal/fix (30 archivos)",
  "version": "4.0.35"
 }
