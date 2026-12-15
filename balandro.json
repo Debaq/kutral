@@ -49,7 +49,7 @@
    "muertos": [],
    "nombre": "AllPeliculasSe",
    "nota": "Canal con enlaces Streaming y Torrent. Películas por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "a922dfbd729c85b9"
+   "sha": "73de620cacf29e5d"
   },
   "animeav1": {
    "activo": true,
@@ -313,7 +313,7 @@
    ],
    "nombre": "CineCalidad",
    "nota": "Canal con enlaces Streaming y Torrent. Acceso por separado Castellano y Latino. Películas por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "05b4fb80734a2f9c"
+   "sha": "db8b6861b930b880"
   },
   "cinecalidadla": {
    "activo": true,
@@ -375,7 +375,7 @@
    ],
    "nombre": "CineCalidadLa",
    "nota": "Canal con enlaces Streaming y Torrent. Películas por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "0c5d1bb37411103b"
+   "sha": "2a60647265244b88"
   },
   "cinecalidadlol": {
    "activo": true,
@@ -489,7 +489,7 @@
    ],
    "nombre": "CineCalidadLol",
    "nota": "Canal con enlaces Streaming y Torrent. Películas por géneros y año. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "59f64dd87e023d5b"
+   "sha": "7a4066ca84a9c34a"
   },
   "cinecalidadrs": {
    "activo": true,
@@ -505,7 +505,7 @@
    "muertos": [],
    "nombre": "CineCalidadRs",
    "nota": "Acceso por separado Castellano y Latino. Películas por géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "16ab65a99265c78c"
+   "sha": "ce2a163ac10721ea"
   },
   "cinedeantes": {
    "activo": true,
@@ -582,7 +582,7 @@
    "muertos": [],
    "nombre": "CineMitas",
    "nota": "Películas por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "006b156dc0eea0e2"
+   "sha": "d05ab4e548dfce0f"
   },
   "cinemundo": {
    "activo": true,
@@ -686,7 +686,7 @@
    ],
    "nombre": "Cuevana2",
    "nota": "Películas por géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "da09a1d7e7e0e4c8"
+   "sha": "5cea59008f34b430"
   },
   "cuevana2esp": {
    "activo": false,
@@ -761,7 +761,7 @@
    ],
    "nombre": "Cuevana3Pro",
    "nota": "Películas por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "7c7f18c6d7463d9b"
+   "sha": "71df59bb801bb3df"
   },
   "cuevanamx": {
    "activo": true,
@@ -778,7 +778,7 @@
    "muertos": [],
    "nombre": "CuevanaMx",
    "nota": "Películas por géneros. También Series.",
-   "sha": "a88eec351432f2f2"
+   "sha": "0921f4737a9c4e24"
   },
   "cuevanavip": {
    "activo": true,
@@ -795,7 +795,7 @@
    "muertos": [],
    "nombre": "CuevanaVip",
    "nota": "Películas por géneros. También Series. Películas por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "a3270956e4ea1c23"
+   "sha": "d26bb2b20ec436e1"
   },
   "destotal": {
    "activo": false,
@@ -849,7 +849,7 @@
    ],
    "nombre": "DivxTotal",
    "nota": "Canal con enlaces Torrent exclusivamente. Películas por géneros y calidad. También series. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "c7688442da21b052"
+   "sha": "6b890a374a4d3f9d"
   },
   "documentaleson": {
    "activo": true,
@@ -1118,7 +1118,7 @@
    ],
    "nombre": "DonTorrents",
    "nota": "Canal con enlaces Torrent exclusivamente. Películas por géneros y años. También Series y Documentales. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "a93d48bc47754d5f"
+   "sha": "b9ce7ac1e1960345"
   },
   "doramaexpress": {
    "activo": true,
@@ -1152,7 +1152,7 @@
    "muertos": [],
    "nombre": "DoramasFlix",
    "nota": "Web dedicada exclusivamente al dorama",
-   "sha": "3307c0bd4b0ac736"
+   "sha": "5aa571feabd828c3"
   },
   "doramasflixin": {
    "activo": true,
@@ -1169,7 +1169,7 @@
    "muertos": [],
    "nombre": "DoramasFlixIn",
    "nota": "Web dedicada exclusivamente al dorama",
-   "sha": "f344edaf48a78c72"
+   "sha": "5ff0b6d154f78985"
   },
   "doramasflixio": {
    "activo": true,
@@ -1186,7 +1186,7 @@
    "muertos": [],
    "nombre": "DoramasFlixIo",
    "nota": "Web dedicada exclusivamente al dorama",
-   "sha": "3627098571877beb"
+   "sha": "9ff34e5cc1ea1e36"
   },
   "doramasmp4cyou": {
    "activo": true,
@@ -1202,7 +1202,7 @@
    "muertos": [],
    "nombre": "DoramasMp4Cyou",
    "nota": "Canal dedicada exclusivamente al dorama",
-   "sha": "11583e6816faef21"
+   "sha": "8552585e9ee78d40"
   },
   "doramasorg": {
    "activo": true,
@@ -1218,7 +1218,7 @@
    "muertos": [],
    "nombre": "DoramasOrg",
    "nota": "Web dedicada exclusivamente al dorama",
-   "sha": "1b0a53a4677fcc65"
+   "sha": "679c361904c815c9"
   },
   "doramasyt": {
    "activo": true,
@@ -1235,7 +1235,7 @@
    "muertos": [],
    "nombre": "DoramasYt",
    "nota": "Web dedicada exclusivamente al dorama. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "ade73cf5b8ed4b52"
+   "sha": "a80307fad69348b6"
   },
   "doramedplaylat": {
    "activo": true,
@@ -1251,7 +1251,7 @@
    "muertos": [],
    "nombre": "DoramedPlayLat",
    "nota": "Web dedicada exclusivamente al dorama",
-   "sha": "b47b0f21b48891f6"
+   "sha": "ed0a92c8a4a9ad97"
   },
   "elifilms": {
    "activo": true,
@@ -1298,7 +1298,7 @@
    ],
    "nombre": "EliteTorrent",
    "nota": "Canal con enlaces Torrent exclusivamente. Películas por géneros. También Series. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "d20d251a76241155"
+   "sha": "f31b4c037659154b"
   },
   "elitetorrentnz": {
    "activo": true,
@@ -1320,7 +1320,7 @@
    ],
    "nombre": "EliteTorrentNz",
    "nota": "Canal con enlaces Torrent exclusivamente. Películas por géneros. También Series. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "fe2cd7b4f799a5e8"
+   "sha": "07ff35d198cd15ed"
   },
   "ennovelastv": {
    "activo": true,
@@ -1401,7 +1401,7 @@
    "muertos": [],
    "nombre": "EstrenosCinesaA",
    "nota": "Películas y Series en Castellano, por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "76db7f991c9d66b3"
+   "sha": "d56bb18995a3386b"
   },
   "flizzmovies": {
    "activo": true,
@@ -1418,7 +1418,7 @@
    "muertos": [],
    "nombre": "FlizzMovies",
    "nota": "Películas por géneros.",
-   "sha": "8d684fa025640a84"
+   "sha": "97bcffe6f3be19e2"
   },
   "gatotv": {
    "activo": true,
@@ -1434,7 +1434,7 @@
    "muertos": [],
    "nombre": "GatoTv",
    "nota": "Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "90c70f3ea57839ca"
+   "sha": "5e4570a03e0bdce0"
   },
   "gdrive": {
    "activo": false,
@@ -1527,7 +1527,7 @@
    ],
    "nombre": "GranTorrent",
    "nota": "Canal con enlaces Torrent exclusivamente. Películas por géneros. También Series. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "7053df1fa8d51f4e"
+   "sha": "9a3b06d474291563"
   },
   "hacktorrent": {
    "activo": true,
@@ -1697,7 +1697,7 @@
    "muertos": [],
    "nombre": "JkAnime",
    "nota": "Web dedicada exclusivamente al anime. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "767032b13a99e3b5"
+   "sha": "cc7a2141604955db"
   },
   "kindor": {
    "activo": true,
@@ -1745,7 +1745,7 @@
    "muertos": [],
    "nombre": "LaMovie",
    "nota": "Canal con enlaces Streaming y Torrent. Películas por géneros. Series por Géneros.",
-   "sha": "50d87ea546b97804"
+   "sha": "b7e77bd3d91c5d7e"
   },
   "latanime": {
    "activo": true,
@@ -1761,7 +1761,7 @@
    "muertos": [],
    "nombre": "LatAnime",
    "nota": "Web dedicada exclusivamente al anime. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "66205edc4981f9f5"
+   "sha": "dd281177f9d8c7de"
   },
   "legalmentegratis": {
    "activo": true,
@@ -1892,7 +1892,7 @@
    ],
    "nombre": "MejorTorrentApp",
    "nota": "Canal con enlaces Torrent exclusivamente. Películas por géneros. También Series y Documentales. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "12dd2bf524c2a646"
+   "sha": "40c98550d994ab5d"
   },
   "mirandogratis": {
    "activo": true,
@@ -1929,7 +1929,7 @@
    ],
    "nombre": "MiTorrent",
    "nota": "Canal con enlaces Torrent exclusivamente. Películas por géneros. Series por Géneros.",
-   "sha": "5dcdf0e1be1ce660"
+   "sha": "4b7edab71d9176c2"
   },
   "monoschinos": {
    "activo": true,
@@ -2120,7 +2120,7 @@
    "muertos": [],
    "nombre": "PasateATorrent",
    "nota": "Canal con enlaces Torrent exclusivamente. Películas por géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "17314445984f62f8"
+   "sha": "9235d3114658918d"
   },
   "peliculasonline": {
    "activo": true,
@@ -2292,7 +2292,7 @@
    ],
    "nombre": "PelisPanda",
    "nota": "Canal con enlaces Torrent exclusivamente. Películas por géneros. También Series. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "a9ac3be194bcc945"
+   "sha": "6e9fb2def726655f"
   },
   "pelispedia": {
    "activo": false,
@@ -2600,7 +2600,7 @@
    "muertos": [],
    "nombre": "RetroFlix",
    "nota": "Películas clásicas por géneros, Documentales clásicos. Episodios de Cartoons y Episodios de Series clásicas. En idioma orignal de emisión.",
-   "sha": "75f12e4e4560aba3"
+   "sha": "4aacb9fdc246bf21"
   },
   "retrotv": {
    "activo": true,
@@ -2617,7 +2617,7 @@
    "muertos": [],
    "nombre": "RetroTv",
    "nota": "Películas por géneros. Series clásicas, por Géneros. Series en idioma orignal de emisión.",
-   "sha": "0c3a769642b3a751"
+   "sha": "2fce2fb3258ccff2"
   },
   "seriesbiblicas": {
    "activo": true,
@@ -2697,7 +2697,7 @@
    "muertos": [],
    "nombre": "SeriesGato",
    "nota": "Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "32f5218aaed58d4b"
+   "sha": "378cc3b44d64933c"
   },
   "serieskao": {
    "activo": true,
@@ -2782,7 +2782,7 @@
    "muertos": [],
    "nombre": "SeriesMetroN",
    "nota": "Películas por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "d4c0375599205384"
+   "sha": "4285e99c3ce4a605"
   },
   "seriespapaya": {
    "activo": false,
@@ -2819,7 +2819,7 @@
    ],
    "nombre": "SeriesPapayaTo",
    "nota": "Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "d0e5e748a9bf7ff6"
+   "sha": "5b5920a390ac9daa"
   },
   "seriespepito": {
    "activo": false,
@@ -2998,7 +2998,7 @@
    ],
    "nombre": "SubTorrents",
    "nota": "Canal con enlaces Torrent exclusivamente. Películas y Series Subtituladas y en versión original. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "6df9d704ad067a79"
+   "sha": "5cb009cad77d6f5d"
   },
   "tioanime": {
    "activo": true,
@@ -3116,7 +3116,7 @@
    "muertos": [],
    "nombre": "VerAnime",
    "nota": "Web dedicada exclusivamente al anime",
-   "sha": "5c51da7639cdd1ac"
+   "sha": "96c564a5b9fc2b23"
   },
   "verdocumentalesonline": {
    "activo": true,
@@ -3163,7 +3163,7 @@
    "muertos": [],
    "nombre": "VerPelis",
    "nota": "Películas por géneros. Series por Géneros.",
-   "sha": "ee58332019fc2c0d"
+   "sha": "837c76678bc1b8b3"
   },
   "vision": {
    "activo": false,
@@ -3195,7 +3195,7 @@
    "muertos": [],
    "nombre": "VivaTorrents",
    "nota": "Canal con enlaces Torrent exclusivamente. Películas y Series.",
-   "sha": "1e95791caf97a87c"
+   "sha": "ed18f4289b0fc43b"
   },
   "yandispoiler": {
    "activo": true,
@@ -3275,7 +3275,7 @@
    "sha": "840a0f9a40da7658"
   }
  },
- "generado": "2026-12-13T22:54:34+00:00",
- "origen": "repobal/base v4.0.35 + repobal/fix (30 archivos)",
+ "generado": "2026-12-15T03:44:35+00:00",
+ "origen": "repobal/base v4.0.35 + repobal/fix (111 archivos)",
  "version": "4.0.35"
 }
