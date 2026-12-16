@@ -1626,7 +1626,7 @@
    ],
    "nombre": "HdFull",
    "nota": "Películas por géneros. Series por Géneros. Categoría Novelas. Dispone de varios posibles dominios. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "3f6e7a1cf0d25cb8"
+   "sha": "893e74a3342cff96"
   },
   "henaojaran": {
    "activo": true,
@@ -2550,7 +2550,7 @@
     "movie",
     "tvshow"
    ],
-   "host": "https://repelishd.hair/",
+   "host": "https://www1.repelishd.ws/",
    "idiomas": [
     "cast",
     "lat",
@@ -2566,11 +2566,12 @@
     "https://repelishd.courses/",
     "https://repelishd.pics/",
     "https://repelishd.blog/",
-    "https://repelishd.surf/"
+    "https://repelishd.surf/",
+    "https://repelishd.hair/"
    ],
    "nombre": "RePelisHd",
    "nota": "Películas por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "97443615de40e3a3"
+   "sha": "1475e1548c2bac86"
   },
   "retrocinema": {
    "activo": true,
@@ -3275,7 +3276,7 @@
    "sha": "840a0f9a40da7658"
   }
  },
- "generado": "2026-12-15T03:44:35+00:00",
- "origen": "repobal/base v4.0.35 + repobal/fix (111 archivos)",
+ "generado": "2026-12-16T18:01:45+00:00",
+ "origen": "repobal/base v4.0.35 + repobal/fix (115 archivos)",
  "version": "4.0.35"
 }
