@@ -4,9 +4,12 @@
 // tope eran decenas de requests a la vez. El mapa vive a nivel de módulo: lo
 // que llega después de salir de la ruta no se pierde.
 import { invoke } from "@tauri-apps/api/core";
+import { SvelteMap } from "svelte/reactivity";
 import type { AwardsSummary } from "$lib/catalogo";
 
-let awardsMap = $state<Map<string, AwardsSummary | "loading">>(new Map());
+// SvelteMap con set() en el lugar: cada premio que llega avisa solo a su card.
+// Copiar y reasignar el Map recalculaba todo el grid por cada respuesta.
+const awardsMap = new SvelteMap<string, AwardsSummary | "loading">();
 const awardsQueue: string[] = [];
 let awardsActive = 0;
 const AWARDS_CONCURRENCY = 3;
@@ -24,9 +27,7 @@ export function premiosResueltos(): [string, AwardsSummary][] {
 
 /** Suma lo del snapshot sin pisar lo que ya se sabe (o se está pidiendo). */
 export function restaurarPremios(entradas: [string, AwardsSummary][]) {
-  const m = new Map(awardsMap);
-  for (const [k, v] of entradas) if (!m.has(k)) m.set(k, v);
-  awardsMap = m;
+  for (const [k, v] of entradas) if (!awardsMap.has(k)) awardsMap.set(k, v);
 }
 
 // Una sola píldora: "🏆 3 · 5 nom.". Dos emojis de medalla apilados eran
@@ -53,9 +54,7 @@ export function awardsTitle(aw: AwardsSummary): string {
 
 export function enqueueAwards(imdb: string) {
   if (!imdb || awardsMap.has(imdb)) return;
-  const m = new Map(awardsMap);
-  m.set(imdb, "loading");
-  awardsMap = m;
+  awardsMap.set(imdb, "loading");
   awardsQueue.push(imdb);
   pumpAwards();
 }
@@ -67,14 +66,10 @@ function pumpAwards() {
     void (async () => {
       try {
         const s: AwardsSummary = await invoke("wikidata_awards", { imdbId: imdb });
-        const m = new Map(awardsMap);
-        m.set(imdb, s);
-        awardsMap = m;
+        awardsMap.set(imdb, s);
       } catch (e) {
         console.warn("[awards]", imdb, e);
-        const m = new Map(awardsMap);
-        m.set(imdb, { wins: 0, nominations: 0 });
-        awardsMap = m;
+        awardsMap.set(imdb, { wins: 0, nominations: 0 });
       } finally {
         awardsActive--;
         pumpAwards();

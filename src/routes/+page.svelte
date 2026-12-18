@@ -6,6 +6,7 @@
   import Database from "@tauri-apps/plugin-sql";
   import { openUrl } from "@tauri-apps/plugin-opener";
   import { onDestroy, onMount } from "svelte";
+  import { SvelteMap } from "svelte/reactivity";
   import { listen, type UnlistenFn } from "@tauri-apps/api/event";
   import { afterNavigate, goto } from "$app/navigation";
   import { ayuda } from "$lib/atajos/store.svelte";
@@ -487,10 +488,14 @@
   // Cache de status por id: undefined=no chequeado, "checking", "ok"=video disponible,
   // "trailer"=solo trailer (badge), "none"=ocultar
   type CardStatus = "checking" | "ok" | "trailer" | "none";
-  let statusMap = $state<Map<number, CardStatus>>(new Map());
-  let imdbIdMap = $state<Map<number, string>>(new Map());
+  // SvelteMap y set() en el lugar: reactividad por clave. Copiar el Map y
+  // reasignarlo hacía recalcular TODAS las cards del grid por cada respuesta
+  // de item_status (varias por card que entra al scrollear) y dejaba el hilo
+  // principal ocupado 10-25 s. Solo los reseteos reasignan.
+  let statusMap = $state(new SvelteMap<number, CardStatus>());
+  let imdbIdMap = $state(new SvelteMap<number, string>());
   // Nº de temporadas por id (solo series). Llega gratis en item_status.
-  let seasonsMap = $state<Map<number, number>>(new Map());
+  let seasonsMap = $state(new SvelteMap<number, number>());
 
   // URL del servidor web (si está activo) para mostrar QR del mando remoto
   // sobre la carátula del título seleccionado. Poll periódico para reflejar
@@ -667,9 +672,9 @@
       selectedGenres = new Set(snap.selectedGenres);
       items = snap.items;
       cardEls = new Array(snap.items.length).fill(null);
-      statusMap = new Map(snap.statusMap);
-      imdbIdMap = new Map(snap.imdbIdMap);
-      seasonsMap = new Map(snap.seasonsMap);
+      statusMap = new SvelteMap(snap.statusMap);
+      imdbIdMap = new SvelteMap(snap.imdbIdMap);
+      seasonsMap = new SvelteMap(snap.seasonsMap);
       restaurarPremios(snap.awardsMap);
       focusedIdx = Math.min(Math.max(snap.focusedIdx, 0), snap.items.length - 1);
       scrollPendiente = snap.scrollTop;
@@ -1191,11 +1196,11 @@
     // Cada tab recuerda sus propios filtros. La validación de aplicar…() se
     // encarga de que "Tendencia" (solo anime) no se cuele en pelis/series.
     aplicarFiltrosGuardados(t);
-    statusMap = new Map();
+    statusMap = new SvelteMap();
     // Estos dos también van por id, y el id cambia de universo entre pestañas
     // (TMDb ↔ AniList). Arrastrarlos mezclaba datos de un catálogo en el otro.
-    imdbIdMap = new Map();
-    seasonsMap = new Map();
+    imdbIdMap = new SvelteMap();
+    seasonsMap = new SvelteMap();
     loadGenres();
     resetAndLoad(false);
   }
@@ -1465,34 +1470,22 @@
     // Anime (AniList): no hay item_status TMDb ni screening por imdb — la
     // disponibilidad la da la ruta debrid vía kitsu. Todo se marca ok.
     if (tab === "anime") {
-      if (!statusMap.has(id)) {
-        const m = new Map(statusMap);
-        m.set(id, "ok");
-        statusMap = m;
-      }
+      if (!statusMap.has(id)) statusMap.set(id, "ok");
       return;
     }
     if (statusMap.has(id) || statusInflight.has(id)) return;
     statusInflight.add(id);
-    const next = new Map(statusMap);
-    next.set(id, "checking");
-    statusMap = next;
+    statusMap.set(id, "checking");
     try {
       const s: { id: number; has_imdb: boolean; imdb_id: string | null; has_trailer: boolean; number_of_seasons: number | null } =
         await invoke("item_status", { mediaType: tabToMediaType(tab), id, apiKey });
       const status: CardStatus = s.has_imdb ? "ok" : s.has_trailer ? "trailer" : "none";
-      const m = new Map(statusMap);
-      m.set(id, status);
-      statusMap = m;
+      statusMap.set(id, status);
       if (s.number_of_seasons && s.number_of_seasons > 0) {
-        const sm = new Map(seasonsMap);
-        sm.set(id, s.number_of_seasons);
-        seasonsMap = sm;
+        seasonsMap.set(id, s.number_of_seasons);
       }
       if (s.imdb_id) {
-        const im = new Map(imdbIdMap);
-        im.set(id, s.imdb_id);
-        imdbIdMap = im;
+        imdbIdMap.set(id, s.imdb_id);
         // Screening automático (vaplayer) desactivado: esa API dejó de ser
         // confiable como fuente de verdad y marcaba pelis sanas como no
         // disponibles. Única vía de reproducción real: debrid (PlayMenu).
@@ -1503,9 +1496,7 @@
     } catch (e) {
       console.warn("[item_status] error", id, e);
       // En error de red, asumimos ok para no ocultar todo
-      const m = new Map(statusMap);
-      m.set(id, "ok");
-      statusMap = m;
+      statusMap.set(id, "ok");
     } finally {
       statusInflight.delete(id);
     }
