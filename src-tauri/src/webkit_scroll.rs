@@ -24,7 +24,13 @@ type Ident = unsafe extern "C" fn(*mut c_void) -> *const c_char;
 type SetEnabled = unsafe extern "C" fn(*mut c_void, *mut c_void, c_int);
 type ListUnref = unsafe extern "C" fn(*mut c_void);
 
+/// Identificadores de `webkit_feature_get_identifier`. WebKitGTK 2.54 los da
+/// sin el sufijo `Enabled` (el nombre de la preferencia interna lo lleva); se
+/// aceptan las dos formas por si cambia entre versiones.
 const APAGAR: &[&str] = &[
+    "ThreadedScrolling",
+    "AsyncOverflowScrolling",
+    "AsyncFrameScrolling",
     "ThreadedScrollingEnabled",
     "AsyncOverflowScrollingEnabled",
     "AsyncFrameScrollingEnabled",
@@ -67,8 +73,10 @@ pub unsafe fn apagar_scroll_asincrono(settings: *mut c_void) {
 
         let lista = get_all();
         if lista.is_null() {
+            eprintln!("[webkit] sin lista de features: scroll asíncrono SIN apagar");
             return;
         }
+        let mut apagados = 0;
         for i in 0..len(lista) {
             let f = get(lista, i);
             if f.is_null() {
@@ -81,9 +89,15 @@ pub unsafe fn apagar_scroll_asincrono(settings: *mut c_void) {
             let id = CStr::from_ptr(id).to_string_lossy();
             if APAGAR.contains(&id.as_ref()) {
                 set(settings, f, 0);
+                apagados += 1;
                 eprintln!("[webkit] {id} apagado");
             }
         }
         unref(lista);
+        if apagados == 0 {
+            // Pasó en 2.54.4: los nombres no coincidían y el parche no hacía
+            // nada sin avisar. Que quede en el log.
+            eprintln!("[webkit] ningún feature de scroll asíncrono coincide: scroll asíncrono SIN apagar");
+        }
     }
 }
