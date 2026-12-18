@@ -1,6 +1,6 @@
 [package]
 name = "kutral"
-version = "26.12.1"
+version = "26.12.2"
 description = "Kütral"
 authors = ["you"]
 edition = "2021"
