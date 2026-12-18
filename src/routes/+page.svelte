@@ -764,6 +764,8 @@
   // tiene que limpiarse cuando home desmonta.
   onDestroy(() => {
     desmontado = true;
+    statusObserver?.disconnect();
+    statusObserver = null;
     void unregisterBackShortcuts();
     guardarSnapshotCatalogo();
     volcarImgCache();
@@ -1591,21 +1593,33 @@
     volverAlGrid();
   }
 
-  function attachCardObserver(node: HTMLButtonElement, id: number) {
-    const obs = new IntersectionObserver(
+  // Un solo observer para todas las cards: con uno por card, cientos de
+  // observers se recalculaban en cada paso del scroll (en el hilo principal,
+  // que con el scroll asíncrono apagado es el que desplaza).
+  const cardIds = new WeakMap<Element, number>();
+  function cardObserver(): IntersectionObserver {
+    statusObserver ??= new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (e.isIntersecting) {
-            checkItemStatus(id);
-            obs.unobserve(node);
-          }
+          if (!e.isIntersecting) continue;
+          const id = cardIds.get(e.target);
+          statusObserver?.unobserve(e.target);
+          cardIds.delete(e.target);
+          if (id !== undefined) checkItemStatus(id);
         }
       },
       { rootMargin: "200px" }
     );
-    obs.observe(node);
+    return statusObserver;
+  }
+  function attachCardObserver(node: HTMLButtonElement, id: number) {
+    cardIds.set(node, id);
+    cardObserver().observe(node);
     return {
-      destroy() { obs.disconnect(); }
+      destroy() {
+        statusObserver?.unobserve(node);
+        cardIds.delete(node);
+      }
     };
   }
 
@@ -3428,6 +3442,9 @@
             {/each}
             {#each Array(ghostCount) as _, g (g)}
               <div class="ghost-card" class:loading={loadingMore || sparkling} aria-hidden="true">
+                <!-- Destellos solo mientras carga: animados en bucle, con
+                     will-change y brillo, eran ~96 capas de GPU vivas siempre. -->
+                {#if loadingMore || sparkling}
                 {#each SPARKLES as s (s.i)}
                   <span
                     class="sparkle"
@@ -3439,6 +3456,7 @@
                     style:text-shadow="0 0 6px {s.color}, 0 0 14px {s.color}"
                   >{s.glyph}</span>
                 {/each}
+                {/if}
               </div>
             {/each}
             {#if !items.length && apiKey && !listError}
