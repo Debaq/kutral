@@ -619,6 +619,12 @@ pub fn run() {
                             settings.set_enable_mediasource(true);
                             settings.set_media_playback_requires_user_gesture(false);
                             settings.set_enable_webaudio(true);
+                            // Sin animación suave de la rueda: con el scroll en
+                            // el hilo principal (scroll asíncrono apagado,
+                            // abajo) la animación se atrasaba y seguía
+                            // moviéndose después de soltar. Cada paso salta.
+                            settings.set_enable_smooth_scrolling(false);
+                            eprintln!("[webkit] scroll suave de la rueda apagado");
                             // Deadlock de WebKitGTK 2.54 al bajar con la rueda
                             // por el grid (ver webkit_scroll.rs).
                             use webkit2gtk::glib::object::ObjectType;

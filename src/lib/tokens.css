@@ -74,3 +74,11 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Mientras se desplaza (rueda o flecha mantenida, ver rafaga.ts) las cards que
+   cruzan bajo el cursor no disparan hover: cada uno era un repintado con
+   transform y sombra en el hilo principal. Solo los [data-nav] (botones,
+   cards); los contenedores con scroll no lo son y la rueda los sigue moviendo. */
+:root.desplazando [data-nav] {
+  pointer-events: none;
+}

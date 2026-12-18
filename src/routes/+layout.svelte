@@ -1,5 +1,6 @@
 <script lang="ts">
   import "$lib/tokens.css";
+  import { instalarRafaga } from "$lib/rafaga";
   import { onMount, onDestroy } from "svelte";
   import { goto } from "$app/navigation";
   import { getCurrentWindow } from "@tauri-apps/api/window";
@@ -133,6 +134,8 @@
   }
 
   onMount(() => {
+    // Scroll que frena al soltar la tecla o la rueda (ver rafaga.ts).
+    instalarRafaga();
     loadConfig();
     cargarCast();
     void recuperarTv();
