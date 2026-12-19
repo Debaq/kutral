@@ -190,7 +190,7 @@
    "muertos": [],
    "nombre": "AresHd",
    "nota": "Películas por géneros. También Series",
-   "sha": "35aaf8ecfdaa9995"
+   "sha": "542b0afb7abf7944"
   },
   "bloghorror": {
    "activo": true,
@@ -1464,7 +1464,7 @@
    "muertos": [],
    "nombre": "GenteClic",
    "nota": "Cine clásico y moderno. Películas por géneros",
-   "sha": "d91f65e2b480dc50"
+   "sha": "c74ecea3cd39323f"
   },
   "gnulatv": {
    "activo": true,
@@ -1626,7 +1626,7 @@
    ],
    "nombre": "HdFull",
    "nota": "Películas por géneros. Series por Géneros. Categoría Novelas. Dispone de varios posibles dominios. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "893e74a3342cff96"
+   "sha": "54cb0250dcccd0ec"
   },
   "henaojaran": {
    "activo": true,
@@ -1826,7 +1826,7 @@
    "muertos": [],
    "nombre": "MegaSerie",
    "nota": "Películas por géneros. Series por Géneros.",
-   "sha": "facd832e1a5331fc"
+   "sha": "bb8effba06ce7cca"
   },
   "mejortorrentapp": {
    "activo": true,
@@ -2177,7 +2177,7 @@
     "movie",
     "tvshow"
    ],
-   "host": "https://pelisflix1.cafe/",
+   "host": "https://pelisflix1.cloud/",
    "idiomas": [
     "cast",
     "lat",
@@ -2189,11 +2189,12 @@
     "https://pelisflix1.team/",
     "https://pelisflix1.forum/",
     "https://pelisflix1.gold/",
-    "https://pelisflix1.beauty/"
+    "https://pelisflix1.beauty/",
+    "https://pelisflix1.cafe/"
    ],
    "nombre": "PelisFlix",
    "nota": "Películas por géneros. Series por Géneros.",
-   "sha": "57cba45dd7159c40"
+   "sha": "c63c2930e6bfcea6"
   },
   "pelisforte": {
    "activo": true,
@@ -3234,14 +3235,14 @@
    "categorias": [
     "movie"
    ],
-   "host": "https://zonahindi.blogspot.com/",
+   "host": "https://www.zonahindi.com/",
    "idiomas": [
     "vose"
    ],
    "muertos": [],
    "nombre": "ZonaHindi",
    "nota": "Películas Bollywood en Versión Original y/ó Subtitulada.",
-   "sha": "d9e14a66ac88e183"
+   "sha": "efeb2b3847986390"
   },
   "zonaleros": {
    "activo": true,
@@ -3276,7 +3277,7 @@
    "sha": "840a0f9a40da7658"
   }
  },
- "generado": "2026-12-16T18:01:45+00:00",
- "origen": "repobal/base v4.0.35 + repobal/fix (115 archivos)",
+ "generado": "2026-12-19T13:18:44+00:00",
+ "origen": "repobal/base v4.0.35 + repobal/fix (124 archivos)",
  "version": "4.0.35"
 }
