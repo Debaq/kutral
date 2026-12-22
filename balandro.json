@@ -49,7 +49,7 @@
    "muertos": [],
    "nombre": "AllPeliculasSe",
    "nota": "Canal con enlaces Streaming y Torrent. Películas por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "73de620cacf29e5d"
+   "sha": "585e465f03588a11"
   },
   "animeav1": {
    "activo": true,
@@ -190,7 +190,7 @@
    "muertos": [],
    "nombre": "AresHd",
    "nota": "Películas por géneros. También Series",
-   "sha": "542b0afb7abf7944"
+   "sha": "47e3649052fbb8cb"
   },
   "bloghorror": {
    "activo": true,
@@ -521,6 +521,23 @@
    "nota": "Películas clásicas.",
    "sha": "f91858b3c08e09a0"
   },
+  "cinehdplus": {
+   "activo": true,
+   "categorias": [
+    "movie",
+    "tvshow"
+   ],
+   "host": "https://cinehdplus.fun/",
+   "idiomas": [
+    "cast",
+    "lat",
+    "vose"
+   ],
+   "muertos": [],
+   "nombre": "CineHdPlus",
+   "nota": "Películas por géneros. Series por Géneros.",
+   "sha": "1a1a880695b03875"
+  },
   "cinelibreonline": {
    "activo": true,
    "categorias": [
@@ -794,8 +811,8 @@
    ],
    "muertos": [],
    "nombre": "CuevanaVip",
-   "nota": "Películas por géneros. También Series. Películas por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "d26bb2b20ec436e1"
+   "nota": "Películas por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
+   "sha": "0f075b5e767a4921"
   },
   "destotal": {
    "activo": false,
@@ -1626,7 +1643,7 @@
    ],
    "nombre": "HdFull",
    "nota": "Películas por géneros. Series por Géneros. Categoría Novelas. Dispone de varios posibles dominios. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "54cb0250dcccd0ec"
+   "sha": "eef07759fe404a0a"
   },
   "henaojaran": {
    "activo": true,
@@ -2177,7 +2194,7 @@
     "movie",
     "tvshow"
    ],
-   "host": "https://pelisflix1.cloud/",
+   "host": "https://pelisflix1.golf/",
    "idiomas": [
     "cast",
     "lat",
@@ -2190,11 +2207,12 @@
     "https://pelisflix1.forum/",
     "https://pelisflix1.gold/",
     "https://pelisflix1.beauty/",
-    "https://pelisflix1.cafe/"
+    "https://pelisflix1.cafe/",
+    "https://pelisflix1.cloud/"
    ],
    "nombre": "PelisFlix",
    "nota": "Películas por géneros. Series por Géneros.",
-   "sha": "c63c2930e6bfcea6"
+   "sha": "8a5558246afa015e"
   },
   "pelisforte": {
    "activo": true,
@@ -2551,7 +2569,7 @@
     "movie",
     "tvshow"
    ],
-   "host": "https://www1.repelishd.ws/",
+   "host": "https://repelishd.ws/",
    "idiomas": [
     "cast",
     "lat",
@@ -2568,11 +2586,12 @@
     "https://repelishd.pics/",
     "https://repelishd.blog/",
     "https://repelishd.surf/",
-    "https://repelishd.hair/"
+    "https://repelishd.hair/",
+    "https://www1.repelishd.ws/"
    ],
    "nombre": "RePelisHd",
    "nota": "Películas por géneros. Series por Géneros. Puede requerir el uso de proxies en función del país/operadora desde el que se accede.",
-   "sha": "1475e1548c2bac86"
+   "sha": "23a98522c74789fa"
   },
   "retrocinema": {
    "activo": true,
@@ -3277,7 +3296,7 @@
    "sha": "840a0f9a40da7658"
   }
  },
- "generado": "2026-12-19T13:18:44+00:00",
- "origen": "repobal/base v4.0.35 + repobal/fix (124 archivos)",
+ "generado": "2026-12-22T15:03:19+00:00",
+ "origen": "repobal/base v4.0.35 + repobal/fix (126 archivos)",
  "version": "4.0.35"
 }
